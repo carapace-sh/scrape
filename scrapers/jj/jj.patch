@@ -1,8 +1,8 @@
 diff --git a/Cargo.toml b/Cargo.toml
-index 7b1677e..a12380a 100644
+index d9e63fd..a63b78e 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -35,6 +35,7 @@ assert_cmd = "2.2.2"
+@@ -39,6 +39,7 @@ assert_cmd = "2.2.2"
  async-trait = "0.1.89"
  blake2 = "0.11.0"
  bstr = { version = "1.12.1", features = ["serde"] }
@@ -11,12 +11,12 @@ index 7b1677e..a12380a 100644
      "derive",
      "deprecated",
 diff --git a/cli/Cargo.toml b/cli/Cargo.toml
-index eee2ab0..ce450b3 100644
+index 364ac59..5f27b0b 100644
 --- a/cli/Cargo.toml
 +++ b/cli/Cargo.toml
-@@ -67,6 +67,7 @@ harness = false
- [dependencies]
+@@ -68,6 +68,7 @@ harness = false
  ansi-to-tui = { workspace = true }
+ async-trait = { workspace = true }
  bstr = { workspace = true }
 +carapace_spec_clap = { workspace = true }
  clap = { workspace = true }
