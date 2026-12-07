@@ -89,6 +89,6 @@
     "yt-dlp": "https://github.com/yt-dlp/yt-dlp#2026.11.23",
     "youtube-dl": "https://github.com/ytdl-org/youtube-dl#2021.12.17",
     "zellij": "https://github.com/zellij-org/zellij#main",
-    "zoxide": "https://github.com/ajeetdsouza/zoxide#v0.10.0"
+    "zoxide": "https://github.com/ajeetdsouza/zoxide#v0.11.0"
   }
 }
