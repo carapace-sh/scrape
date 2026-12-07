@@ -33,7 +33,7 @@
     "gh-dash": "https://github.com/dlvhdr/gh-dash#v4.27.0",
     "gh-stack": "https://github.com/github/gh-stack#v0.3.0",
     "glab": "https://gitlab.com/gitlab-org/cli#v1.124.0",
-    "glow": "https://github.com/charmbracelet/glow#v3.0.0",
+    "glow": "https://github.com/charmbracelet/glow#v3.1.0",
     "golangci-lint": "https://github.com/golangci/golangci-lint#v2.15.0",
     "goreleaser": "https://github.com/goreleaser/goreleaser#v2.20.3",
     "git-meta": "https://github.com/git-meta/git-meta#d5ad47dcd2935f0ca1836cef0cbab03ca1431190",
