@@ -65,7 +65,7 @@
     "nfpm": "https://github.com/goreleaser/nfpm#v2.49.0",
     "ollama": "https://github.com/ollama/ollama#v0.40.20",
     "openstack": "https://github.com/openstack/python-openstackclient#10.7.0",
-    "pixi": "https://github.com/prefix-dev/pixi#v0.85.0",
+    "pixi": "https://github.com/prefix-dev/pixi#v0.86.0",
     "pnpm": "https://github.com/pnpm/pnpm#v12.26.0",
     "pre-commit": "https://github.com/pre-commit/pre-commit#v4.7.0",
     "restic": "https://github.com/restic/restic#v0.20.0",
