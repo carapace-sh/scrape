@@ -1,8 +1,8 @@
 diff --git a/crates/but/src/lib.rs b/crates/but/src/lib.rs
-index 9e42f45..ac92fbe 100644
+index 0c77a8e..fd10a0f 100644
 --- a/crates/but/src/lib.rs
 +++ b/crates/but/src/lib.rs
-@@ -69,6 +69,10 @@ pub mod theme;
+@@ -53,6 +53,10 @@ pub mod theme;
  mod tui;
  mod unknown_commands;
  
@@ -13,7 +13,7 @@ index 9e42f45..ac92fbe 100644
  const CLI_DATE: CustomFormat = gix::date::time::format::ISO8601;
  
  /// The format for help output printed before clap parses arguments.
-@@ -218,6 +222,11 @@ pub(crate) fn app_settings() -> Result<&'static AppSettings> {
+@@ -202,6 +206,11 @@ pub(crate) fn app_settings() -> Result<&'static AppSettings> {
  
  /// Handle `args` which must be what's passed by `std::env::args_os()`.
  pub async fn handle_args(args: impl Iterator<Item = OsString>) -> Result<()> {
@@ -24,4 +24,4 @@ index 9e42f45..ac92fbe 100644
 +
      let mut args: Vec<_> = args.collect();
  
-     // Check if version is requested
+     if args.iter().any(|arg| arg == "--version" || arg == "-V") {
