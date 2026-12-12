@@ -1,20 +1,21 @@
 diff --git a/main.go b/main.go
-index 7df07d7..336346e 100644
+index e3ae09f..05ba42c 100644
 --- a/main.go
 +++ b/main.go
-@@ -21,6 +21,7 @@ import (
- 	"github.com/charmbracelet/vhs/parser"
- 	version "github.com/hashicorp/go-version"
- 	"github.com/mattn/go-isatty"
-+	"github.com/carapace-sh/carapace"
- 	"github.com/spf13/cobra"
- )
+@@ -17,6 +17,7 @@ import (
+ 	"strings"
+ 	"syscall"
  
-@@ -247,6 +248,7 @@ func main() {
++	"github.com/carapace-sh/carapace"
+ 	"github.com/charmbracelet/vhs/lexer"
+ 	"github.com/charmbracelet/vhs/parser"
+ 	"github.com/mattn/go-isatty"
+@@ -259,6 +260,8 @@ func main() {
  	)
  	defer cancel()
  
 +	carapace.Gen(rootCmd)
++
  	if err := rootCmd.ExecuteContext(ctx); err != nil {
  		fmt.Println(err)
  		os.Exit(1)

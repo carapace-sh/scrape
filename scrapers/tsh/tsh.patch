@@ -1,8 +1,8 @@
 diff --git a/tool/tsh/common/tsh.go b/tool/tsh/common/tsh.go
-index 5838fa74..8e3616b7 100644
+index 24d6df0..861422a 100644
 --- a/tool/tsh/common/tsh.go
 +++ b/tool/tsh/common/tsh.go
-@@ -111,6 +111,7 @@ import (
+@@ -113,6 +113,7 @@ import (
  	"github.com/gravitational/teleport/tool/common/fido2"
  	"github.com/gravitational/teleport/tool/common/touchid"
  	"github.com/gravitational/teleport/tool/common/webauthnwin"
@@ -10,7 +10,7 @@ index 5838fa74..8e3616b7 100644
  )
  
  var (
-@@ -948,6 +949,7 @@ func Run(ctx context.Context, args []string, opts ...CliOption) error {
+@@ -988,6 +989,7 @@ func Run(ctx context.Context, args []string, opts ...CliOption) error {
  	// configure CLI argument parser:
  	cf.kingpinApp = utils.InitCLIParser("tsh", "Teleport Command Line Client.").Interspersed(true)
  	app := cf.kingpinApp
@@ -18,9 +18,9 @@ index 5838fa74..8e3616b7 100644
  
  	app.Flag("login", "Remote host login.").Short('l').Envar(loginEnvVar).StringVar(&cf.NodeLogin)
  	app.Flag("proxy", "Teleport proxy address.").Envar(proxyEnvVar).StringVar(&cf.Proxy)
-@@ -1639,6 +1641,9 @@ func Run(ctx context.Context, args []string, opts ...CliOption) error {
+@@ -1700,6 +1702,9 @@ func Run(ctx context.Context, args []string, opts ...CliOption) error {
  	// parse CLI commands+flags:
- 	utils.UpdateAppUsageTemplate(app, args)
+ 	utils.UpdateAppUsageTemplate(app)
  	command, err := app.Parse(insertDoubleDashAfterKubectl(args))
 +	if strings.HasPrefix(command, "_carapace") {
 +		return nil

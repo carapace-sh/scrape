@@ -1,10 +1,10 @@
 diff --git a/crates/pixi_cli/src/lib.rs b/crates/pixi_cli/src/lib.rs
-index e2c1a3e..55ef149 100644
+index 1dbd0cd..7b3af57 100644
 --- a/crates/pixi_cli/src/lib.rs
 +++ b/crates/pixi_cli/src/lib.rs
-@@ -8,8 +8,10 @@
- //! - The [`execute_command`] function matches on [`Command`] and calls the corresponding logic.
- #![deny(clippy::dbg_macro, clippy::unwrap_used)]
+@@ -10,8 +10,10 @@
+ // This crate is an edge of the error handling, where errors become `miette::Report`s.
+ #![allow(clippy::disallowed_types, clippy::disallowed_macros)]
  
 +use carapace_spec_clap::Spec;
  use clap::builder::styling::{AnsiColor, Color, Style};
@@ -13,7 +13,7 @@ index e2c1a3e..55ef149 100644
  use indicatif::ProgressDrawTarget;
  use miette::IntoDiagnostic;
  use pixi_consts::consts;
-@@ -252,6 +254,10 @@ impl LockFileUsageConfig {
+@@ -255,6 +257,10 @@ impl LockFileUsageConfig {
  }
  
  pub async fn execute() -> miette::Result<ExitCode> {
