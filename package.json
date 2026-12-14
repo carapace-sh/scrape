@@ -47,7 +47,7 @@
     "hurl": "https://github.com/Orange-OpenSource/hurl#8.1.0",
     "hyperfine": "https://github.com/sharkdp/hyperfine#v2.0.0",
     "jj": "https://github.com/jj-vcs/jj#v0.48.0",
-    "jj-server": "https://github.com/jj-vcs/jj-server#main",
+    "jj-server": "https://github.com/jj-vcs/jj-server#c276470e0e58b78f1a94e551e7652c72bb7330c1",
     "just": "https://github.com/casey/just#1.59.0",
     "kcl": "https://github.com/kcl-lang/cli#v0.13.3",
     "k3d": "https://github.com/k3d-io/k3d#v5.9.0",
