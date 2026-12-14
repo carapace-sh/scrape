@@ -79,7 +79,7 @@
     "syft": "https://github.com/anchore/syft#v1.57.2",
     "taplo": "https://github.com/tamasfe/taplo#0.10.0",
     "task": "https://github.com/go-task/task#v3.55.0",
-    "tsh": "https://github.com/gravitational/teleport#v18.11.10",
+    "tsh": "https://github.com/gravitational/teleport#v19.0.2",
     "uv": "https://github.com/astral-sh/uv#0.13.14",
     "vhs": "https://github.com/charmbracelet/vhs#v2.0.0",
     "vivid": "https://github.com/sharkdp/vivid#v0.11.1",
