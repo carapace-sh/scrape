@@ -11,7 +11,7 @@ diff --git a/cli/src/main.rs b/cli/src/main.rs
 +        use clap_complete::generate;
 +        use std::io;
 +
-+        let mut app = jj_cli::commands::default_app();
++        let mut app = clap::Command::new("jj");
 +        app = CustomCommands::augment_subcommands(app);
 +        generate(Spec, &mut app, "jj", &mut io::stdout());
 +        return ExitCode::SUCCESS;
