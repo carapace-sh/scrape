@@ -1,0 +1,21 @@
+diff --git a/cli/src/main.rs b/cli/src/main.rs
+--- a/cli/src/main.rs
++++ b/cli/src/main.rs
+@@ -100,6 +100,17 @@
+ }
+ 
+ fn main() -> ExitCode {
++    {
++        use carapace_spec_clap::Spec;
++        use clap::Subcommand as _;
++        use clap_complete::generate;
++        use std::io;
++
++        let mut app = jj_cli::commands::default_app();
++        app = CustomCommands::augment_subcommands(app);
++        generate(Spec, &mut app, "jj", &mut io::stdout());
++        return ExitCode::SUCCESS;
++    }
+     jj_server_lib::index_store::register_cli_commit_hints(std::env::args_os());
+     let exit_code: ExitCode = CliRunner::init()
+         .add_extra_config(default_jj_server_config())
