@@ -1,5 +1,5 @@
 diff --git a/src/main.rs b/src/main.rs
-index e952a3b..af8f54b 100644
+index 49943bd..6af0d27 100644
 --- a/src/main.rs
 +++ b/src/main.rs
 @@ -26,6 +26,9 @@ mod tests;
@@ -20,6 +20,6 @@ index e952a3b..af8f54b 100644
 +    if true {
 +        return Ok(());
 +    }
-     // Do this first because both parsing all the input in `run_app()` and
-     // listing all processes takes about 50ms on Linux.
-     // It also improves the chance that the calling process is still around when
+     #[cfg(feature = "gitu")]
+     if std::env::args_os()
+         .nth(1)
