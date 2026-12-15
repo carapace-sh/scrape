@@ -1,22 +1,19 @@
-diff --git a/cli/src/main.rs b/cli/src/main.rs
---- a/cli/src/main.rs
-+++ b/cli/src/main.rs
-@@ -100,6 +100,18 @@
- }
+diff --git a/server/src/main.rs b/server/src/main.rs
+--- a/server/src/main.rs
++++ b/server/src/main.rs
+@@ -1285,6 +1285,15 @@
  
- fn main() -> ExitCode {
+ #[tokio::main]
+ async fn main() {
 +    {
 +        use carapace_spec_clap::Spec;
-+        use clap::Subcommand as _;
++        use clap::CommandFactory as _;
 +        use clap_complete::generate;
 +        use std::io;
 +
-+        let mut app = clap::Command::new("jj-server")
-+            .about("Manage JJ Server repositories and workspaces");
-+        app = ServerCommands::augment_subcommands(app);
-+        generate(Spec, &mut app, "jj-server", &mut io::stdout());
-+        return ExitCode::SUCCESS;
++        generate(Spec, &mut Args::command(), "jj-server", &mut io::stdout());
++        return;
 +    }
-     jj_server_lib::index_store::register_cli_commit_hints(std::env::args_os());
-     let exit_code: ExitCode = CliRunner::init()
-         .add_extra_config(default_jj_server_config())
+     if let Err(e) = run().await {
+         eprintln!("Error: {e}");
+         std::process::exit(1);
