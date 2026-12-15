@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: jj-server-daemon
+description: Local two-tier caching gRPC proxy daemon for jj-server
+flags:
+  --allow-upstream=*: Optional allowlist of permitted upstream `jj-server` origins (comma-separated or repeatable; `--upstream` is automatically included when set)
+  --cache-dir=: Local L2 content-addressed disk cache directory
+  --disable-disk-cache: 'Disable the L2 disk cache completely (true RAM-only L1 mode: never creates `cache_dir` or writes L2 object, staging, or scope-marker files). Distinct from `--max-disk-cache-mb 0`, which keeps L2 disk caching enabled while disabling automatic background LRU eviction'
+  -h, --help: Print help
+  --idle-timeout-secs=:
+    description: Idle shutdown timeout in seconds (`0` disables automatic idle exit)
+    default: '1800'
+  --idle-timeout=&:
+    description: Idle shutdown timeout in seconds (`0` disables automatic idle exit)
+    default: '1800'
+  --listen=: Optional loopback TCP bind address (for example `127.0.0.1:0` or `127.0.0.1:50055`); TCP clients must send the secret recorded in `daemon.json`
+  --max-disk-cache-mb=:
+    description: Maximum L2 disk cache size in MiB before automatic background LRU eviction (`0` disables automatic L2 disk-quota LRU eviction while keeping L2 disk caching active; use `--disable-disk-cache` for true RAM-only mode)
+    default: '10240'
+  --memory-cache-mb=:
+    description: Maximum L1 in-memory object cache capacity in MiB
+    default: '256'
+  --socket=: Unix domain socket path on Linux and macOS
+  --state-dir=: Directory storing runtime discovery metadata (`daemon.json` and `daemon.stats.json`)
+  --upstream=: Optional default upstream `jj-server` URL when callers omit `x-jj-server-upstream`
+  --server=&: Optional default upstream `jj-server` URL when callers omit `x-jj-server-upstream`
+completion:
+  flag:
+    cache-dir:
+    - $files
+    socket:
+    - $files
+    state-dir:
+    - $files
