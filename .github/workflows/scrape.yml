@@ -53,6 +53,8 @@ jobs:
   hyperfine: {uses: ./.github/workflows/scrape-template.yml, with: {command: hyperfine}}
   jj: {uses: ./.github/workflows/scrape-template.yml, with: {command: jj}}
   jj-server: {uses: ./.github/workflows/scrape-template.yml, with: {command: jj-server}}
+  jj-server-cli: {uses: ./.github/workflows/scrape-template.yml, with: {command: jj-server-cli}}
+  jj-server-daemon: {uses: ./.github/workflows/scrape-template.yml, with: {command: jj-server-daemon}}
   just: {uses: ./.github/workflows/scrape-template.yml, with: {command: just}}
   kcl: {uses: ./.github/workflows/scrape-template.yml, with: {command: kcl}}
   k3d: {uses: ./.github/workflows/scrape-template.yml, with: {command: k3d}}

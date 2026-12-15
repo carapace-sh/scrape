@@ -8,7 +8,7 @@ ADD jj-server.patch /
 WORKDIR /jj-server
 RUN git checkout "${VERSION}"
 RUN git apply ../jj-server.patch
-RUN cargo add --package cli carapace_spec_clap clap_complete
-RUN cargo install --path cli --root /usr
+RUN cargo add --package jj-server carapace_spec_clap clap_complete
+RUN cargo install --path server --root /usr
 
-ENTRYPOINT ["jj"]
+ENTRYPOINT ["jj-server"]
