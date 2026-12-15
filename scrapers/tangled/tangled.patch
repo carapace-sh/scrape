@@ -1,0 +1,47 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 574457b..c9b1819 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -94,7 +94,7 @@ tangled-remote = { path = "cli/crates/tangled-remote" }
+ tangled-render = { path = "cli/crates/tangled-render" }
+ tangled-secrets = { path = "cli/crates/tangled-secrets" }
+ # tangled-sdk = { path = "../../sdk-rust/crates/tangled-sdk" }
+-tangled-sdk = { git = "https://tangled.org/oppi.li/sdk" }
++tangled-sdk = { git = "https://tangled.org/oppi.li/sdk", rev = "b045fae7e8825233a93af39d72bb2c1b45008543" }
+ 
+ knotmirror-db = { path = "knotmirror/crates/knotmirror-db" }
+ knotmirror-git = { path = "knotmirror/crates/knotmirror-git" }
+diff --git a/cli/Cargo.toml b/cli/Cargo.toml
+index e78ff61..21db9d2 100644
+--- a/cli/Cargo.toml
++++ b/cli/Cargo.toml
+@@ -19,6 +19,7 @@ anstyle = { workspace = true }
+ base64 = { workspace = true, optional = true }
+ clap = { workspace = true }
+ clap_complete = { workspace = true }
++carapace_spec_clap = "1"
+ clap_mangen = { workspace = true }
+ clap-markdown = { workspace = true }
+ comrak = { workspace = true }
+diff --git a/cli/src/main.rs b/cli/src/main.rs
+index b5bf7aa..71a5282 100644
+--- a/cli/src/main.rs
++++ b/cli/src/main.rs
+@@ -78,6 +78,17 @@ fn missing_subcommand_help(command: &mut clap::Command, error: &clap::Error) ->
+ 
+ #[tokio::main]
+ async fn main() -> ExitCode {
++    {
++        use clap_complete::generate as clap_generate;
++        let mut command = tangled_cli::cli::command();
++        clap_generate(
++            carapace_spec_clap::Spec,
++            &mut command,
++            "tangled",
++            &mut std::io::stdout(),
++        );
++        return ExitCode::SUCCESS;
++    }
+     let logging = Logging::init();
+     let mut cli = parse();
+     logging.verbose(cli.global.verbose);

@@ -85,6 +85,7 @@ jobs:
   skaffold: {uses: ./.github/workflows/scrape-template.yml, with: {command: skaffold}}
   starship: {uses: ./.github/workflows/scrape-template.yml, with: {command: starship}}
   syft: {uses: ./.github/workflows/scrape-template.yml, with: {command: syft}}
+  tangled: {uses: ./.github/workflows/scrape-template.yml, with: {command: tangled}}
   taplo: {uses: ./.github/workflows/scrape-template.yml, with: {command: taplo}}
   task: {uses: ./.github/workflows/scrape-template.yml, with: {command: task}}
   tsh: {uses: ./.github/workflows/scrape-template.yml, with: {command: tsh}}
