@@ -1,0 +1,24 @@
+diff --git a/daemon/src/main.rs b/daemon/src/main.rs
+--- a/daemon/src/main.rs
++++ b/daemon/src/main.rs
+@@ -244,6 +244,20 @@
+ 
+ #[tokio::main]
+ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
++    {
++        use carapace_spec_clap::Spec;
++        use clap::CommandFactory as _;
++        use clap_complete::generate;
++        use std::io;
++
++        generate(
++            Spec,
++            &mut Args::command(),
++            "jj-server-daemon",
++            &mut io::stdout(),
++        );
++        return Ok(());
++    }
+     tracing_subscriber::fmt()
+         .with_env_filter(
+             tracing_subscriber::EnvFilter::try_from_default_env()
