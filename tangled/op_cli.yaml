@@ -1,0 +1,2196 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: tangled
+description: Work with Tangled repositories, issues and pull requests from the terminal
+flags:
+  -h, --help: Print help (see more with '--help')
+  -V, --version: Print version
+persistentflags:
+  --appview=: 'Appview to read from [config: api.appview, env: TANGLED_APPVIEW]'
+  --color=: 'When to colorize output [config: ui.color]'
+  --config=*: Set a config option for this command, such as ui.color=never (can be repeated)
+  --config-file=*: Read additional config from a TOML file, after the user config (can be repeated)
+  --knot-url&=: Send knot writes here instead of to the repository's knot
+  --no-pager: 'Disable the pager [config: ui.pager]'
+  --oauth-client-id&=: OAuth client ID to log in with, or `loopback` for a development client
+  --plc-url&=:
+    description: PLC directory used to verify the account an OAuth login returns
+    default: https://plc.directory
+  -q, --quiet: Silence status messages and hints
+  -R, --repo=: 'Repository to work with: OWNER/NAME, a Tangled URL or a DID'
+  --spindle-url&=: Send pipeline and secret calls here instead of to the repository's spindle
+  -u, --user=: 'Account to act as: the handle or DID of an account you''ve logged in with [default: the account pinned in this clone, then the one from `tangled auth switch`]'
+  -v, --verbose*: 'Print logs to stderr; repeat for more detail [env: TANGLED_LOG]'
+  --web-url=: 'Base URL for printed web links [config: web.url, env: TANGLED_WEB]'
+completion:
+  flag:
+    color:
+    - auto
+    - always
+    - never
+    config-file:
+    - $files
+documentation:
+  command: |-
+    Work with Tangled repositories, issues and pull requests from the terminal.
+
+    Inside a git or jj checkout, the repository is found from your remotes, so most commands don't need a repository argument. Elsewhere, pass --repo.
+
+    Examples:
+
+        # List the open issues of the repository in this checkout
+        tangled issue list
+
+        # The same, for any repository
+        tangled issue list -R tangled.org/core
+
+        # Log in before you write anything
+        tangled auth login alice.bsky.social
+  flag:
+    help: Print help (see a summary with '-h')
+commands:
+- name: auth
+  description: Work with authentication
+  flags:
+    -h, --help: Print help
+    -V, --version: Print version
+  completion:
+    flag:
+      color:
+      - auto
+      - always
+      - never
+      config-file:
+      - $files
+  commands:
+  - name: login
+    description: Log in through your PDS in the browser
+    flags:
+      --auth-factor=: Two-factor code that your PDS emailed you, with --password
+      -h, --help: Print help (see more with '--help')
+      --no-browser: Print the login link instead of opening a browser
+      --no-switch: Keep the current default account instead of switching to this one
+      -p, --password=: Log in with the account's password instead of OAuth
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Log in through your PDS in the browser.
+
+        This starts an OAuth login on your PDS, and listens on 127.0.0.1 for the response. The session requests the same scopes as the Tangled website, and is stored in a file in the state directory that only you can read.
+
+        You can log in as several accounts. Each login becomes the default account, unless you pass --no-switch; act as another account with -u, or change the default with `tangled auth switch`.
+
+        With --password, or with TANGLED_PASSWORD set, the login uses the account's password instead. Password sessions aren't scoped, so prefer OAuth.
+
+        Examples:
+
+            tangled auth login alice.bsky.social
+
+            # On a machine without a browser, open the link elsewhere
+            tangled auth login alice.bsky.social --no-browser
+
+            # In CI
+            TANGLED_PASSWORD=$PASSWORD tangled auth login alice.bsky.social
+  - name: status
+    description: List the accounts you're logged in as, and refresh the session if needed
+    flags:
+      -h, --help: Print help (see more with '--help')
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        List the accounts you're logged in as, and refresh the session if needed.
+
+        A `*` marks the account that commands act as: the one from -u or TANGLED_USER, else the one pinned in this clone with `tangled auth setup-git -u`, else the default from `tangled auth switch`. tangled refreshes that account's session, so this also checks that it still works.
+  - name: dir
+    description: Print the directory where logins are stored
+    flags:
+      -h, --help: Print help (see more with '--help')
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Print the directory where logins are stored.
+
+        The directory holds the saved accounts and their sessions, in files that only you can read. Set TANGLED_STATE_DIR to use another directory.
+
+        Examples:
+
+            tangled auth dir
+            ls "$(tangled auth dir)"
+  - name: switch
+    description: Choose the account that commands act as by default
+    flags:
+      -h, --help: Print help (see more with '--help')
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Choose the account that commands act as by default.
+
+        With no account and two logins, this switches to the other one. -u and an account pinned in a clone with `tangled auth setup-git -u` take precedence over the default.
+
+        Examples:
+
+            tangled auth switch alice.tngl.sh
+
+            # Act as another account for one command
+            tangled issue create -u work.example.com
+  - name: logout
+    description: Log out and delete the session from this machine
+    flags:
+      --all: Log out of every account
+      -h, --help: Print help (see more with '--help')
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Log out and delete the session from this machine.
+
+        This logs out of the account that commands act as; pass -u to log out of another one. If that was the default account, another login becomes the default.
+
+        Examples:
+
+            tangled auth logout
+            tangled auth logout -u work.example.com
+            tangled auth logout --all
+  - name: setup-git
+    description: Configure git to push to this repository over HTTPS
+    flags:
+      -h, --help: Print help (see more with '--help')
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Configure git to push to this repository over HTTPS.
+
+        Knots only accept pushes over HTTPS with a short-lived token from your PDS. This command sets a git credential helper for the repository's knot, in this repository's git config only. On each push, the helper requests a fresh token from your PDS with the session from `tangled auth login`.
+
+        Run it once in each clone, and again if the repository moves to another knot. Pushes over SSH don't need it.
+
+        With -u, this also pins that account in the clone's git config (tangled.user), so pushes and commands in the clone act as it whatever the default account is.
+
+        Log in with `tangled auth login` first. In CI, log in with a password: `TANGLED_PASSWORD=<password> tangled auth login <handle>`.
+
+        Examples:
+
+            tangled auth setup-git
+            git push origin main
+
+            # Push from this clone as a work account
+            tangled auth setup-git -u work.example.com
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
+    commands:
+    - name: login
+      description: Log in through your PDS in the browser
+    - name: status
+      description: List the accounts you're logged in as, and refresh the session if needed
+    - name: dir
+      description: Print the directory where logins are stored
+    - name: switch
+      description: Choose the account that commands act as by default
+    - name: logout
+      description: Log out and delete the session from this machine
+    - name: setup-git
+      description: Configure git to push to this repository over HTTPS
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+- name: issue
+  aliases:
+  - issues
+  description: Work with issues
+  flags:
+    -h, --help: Print help
+    -V, --version: Print version
+  completion:
+    flag:
+      color:
+      - auto
+      - always
+      - never
+      config-file:
+      - $files
+  commands:
+  - name: list
+    aliases:
+    - ls
+    description: List issues
+    flags:
+      -h, --help: Print help
+      -L, --limit=:
+        description: Limit the number of results, up to 1000
+        default: '30'
+      --order=:
+        description: Show the newest or oldest first
+        default: newest
+      -s, --state=:
+        description: Only show items in this state; closed includes merged pull requests
+        default: open
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+        order:
+        - newest
+        - oldest
+        state:
+        - open
+        - closed
+        - all
+  - name: view
+    aliases:
+    - show
+    description: Show an issue
+    flags:
+      -c, --comments: Include the comments
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+      --web: Open it in the browser instead of printing it
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: create
+    aliases:
+    - new
+    description: Create an issue
+    flags:
+      -a, --attach=*: Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end
+      -b, --body=: Body in Markdown, or - to read it from stdin
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -t, --title!=: Title of the issue
+      -V, --version: Print version
+    completion:
+      flag:
+        attach:
+        - $files
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: edit
+    description: Edit the title or body of an issue
+    flags:
+      -a, --attach=*: Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end
+      -b, --body=: New body in Markdown, or - to read it from stdin
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -t, --title=: New title
+      -V, --version: Print version
+    completion:
+      flag:
+        attach:
+        - $files
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: close
+    description: Close an issue
+    flags:
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: reopen
+    description: Reopen a closed issue
+    flags:
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: delete
+    aliases:
+    - rm
+    description: Delete an issue
+    flags:
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
+    commands:
+    - name: list
+      description: List issues
+    - name: view
+      description: Show an issue
+    - name: create
+      description: Create an issue
+    - name: edit
+      description: Edit the title or body of an issue
+    - name: close
+      description: Close an issue
+    - name: reopen
+      description: Reopen a closed issue
+    - name: delete
+      description: Delete an issue
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+- name: pull
+  aliases:
+  - pr
+  - pulls
+  - prs
+  description: Work with pull requests
+  flags:
+    -h, --help: Print help
+    -V, --version: Print version
+  completion:
+    flag:
+      color:
+      - auto
+      - always
+      - never
+      config-file:
+      - $files
+  commands:
+  - name: list
+    aliases:
+    - ls
+    description: List pull requests
+    flags:
+      -h, --help: Print help
+      -L, --limit=:
+        description: Limit the number of results, up to 1000
+        default: '30'
+      --order=:
+        description: Show the newest or oldest first
+        default: newest
+      -s, --state=:
+        description: Only show items in this state; closed includes merged pull requests
+        default: open
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+        order:
+        - newest
+        - oldest
+        state:
+        - open
+        - closed
+        - all
+  - name: view
+    aliases:
+    - show
+    description: Show a pull request
+    flags:
+      -c, --comments: Include the comments
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+      --web: Open it in the browser instead of printing it
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: create
+    aliases:
+    - new
+    description: Create a pull request from a commit
+    flags:
+      -a, --attach=*: Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end
+      -b, --body=: Body in Markdown, or - to read it from stdin
+      --head!=: 'Commit to propose: a full hash or a revision in this checkout'
+      -h, --help: Print help (see more with '--help')
+      --label=*: Add a label (can be repeated)
+      --source-branch=: Branch that contains the head commit
+      --target!=: Branch to merge into
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -t, --title!=: Title of the pull request
+      -V, --version: Print version
+    completion:
+      flag:
+        attach:
+        - $files
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Create a pull request from a commit.
+
+        Push the commit to the repository's knot first; this command doesn't push it. --head takes a full commit hash, or a revision in this checkout.
+
+        Examples:
+
+            # Propose the commit you have checked out for main
+            tangled pull create -t "Fix the push" --target main --head HEAD --source-branch feature/foo
+
+            # Read the body from a file
+            tangled pull create -t "Fix the push" -b - --target main --head HEAD < notes.md
+  - name: edit
+    description: Edit the title or body of a pull request
+    flags:
+      -a, --attach=*: Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end
+      -b, --body=: New body in Markdown, or - to read it from stdin
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -t, --title=: New title
+      -V, --version: Print version
+    completion:
+      flag:
+        attach:
+        - $files
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: close
+    description: Close a pull request
+    flags:
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: reopen
+    description: Reopen a closed pull request
+    flags:
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: merge
+    description: Merge a pull request into its target branch
+    flags:
+      --author=: 'Author of the merge commit [default: the knot''s committer]'
+      -h, --help: Print help (see more with '--help')
+      --manual: Only mark the pull request as merged, when its commits are already on the target branch
+      -m, --message=: 'Message for the merge commit, or - to read it from stdin [default: Merge pull request #ID, then the title]'
+      -s, --style=:
+        description: How to land the commits on the target branch
+        default: rebase
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+        style:
+        - "rebase\tRebase the commits onto the target branch"
+        - "merge\tCreate a merge commit"
+        - rebase-merge
+        - squash-rebase
+        - squash-rebase-merge
+        - fast-forward-only
+    documentation:
+      command: |-
+        Merge a pull request into its target branch.
+
+        The knot does the merge, and your checkout stays as it is. Log in as the owner or a collaborator first.
+
+        Examples:
+
+            # Rebase the commits onto the target branch
+            tangled pull merge 17
+
+            # Create a merge commit with your own message
+            tangled pull merge 17 --style merge -m "Merge the new push path"
+  - name: resubmit
+    description: Submit a new version of a pull request's commits
+    flags:
+      --after=: Only submit if the latest version is this one, counting from 0
+      --base=: 'Commit that the change starts from: a full hash or a revision in this checkout [default: where the head meets the target branch]'
+      --head=: 'Last commit of the change: a full hash or a revision in this checkout [default: the tip of the pull request''s branch]'
+      -h, --help: Print help (see more with '--help')
+      --source-branch=: 'Branch that contains the head commit [default: the branch of the latest version]'
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Submit a new version of a pull request's commits.
+
+        Push the commits first; this command doesn't push them. Without options, it does what the resubmit button on the website does: the new version ends at the tip of the pull request's branch, and starts from where that branch meets the target branch. --head and --base take a full commit hash, or a revision in this checkout.
+
+        Examples:
+
+            # Submit the pushed tip of the pull request's branch
+            git push origin fix-crash
+            tangled pull resubmit 17
+
+            # Submit a commit of this checkout
+            tangled pull resubmit 17 --head HEAD
+  - name: delete
+    aliases:
+    - rm
+    description: Delete a pull request
+    flags:
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
+    commands:
+    - name: list
+      description: List pull requests
+    - name: view
+      description: Show a pull request
+    - name: create
+      description: Create a pull request from a commit
+    - name: edit
+      description: Edit the title or body of a pull request
+    - name: close
+      description: Close a pull request
+    - name: reopen
+      description: Reopen a closed pull request
+    - name: merge
+      description: Merge a pull request into its target branch
+    - name: resubmit
+      description: Submit a new version of a pull request's commits
+    - name: delete
+      description: Delete a pull request
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+- name: comment
+  aliases:
+  - comments
+  description: Work with comments
+  flags:
+    -h, --help: Print help
+    -V, --version: Print version
+  completion:
+    flag:
+      color:
+      - auto
+      - always
+      - never
+      config-file:
+      - $files
+  commands:
+  - name: create
+    aliases:
+    - new
+    description: Comment on an issue or pull request
+    flags:
+      -a, --attach=*: Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end
+      -b, --body=: Body in Markdown, or - to read it from stdin
+      -h, --help: Print help (see more with '--help')
+      -r, --revision=: 'Pin the comment to a commit of the pull request: a full hash or a revision in this checkout'
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        attach:
+        - $files
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Comment on an issue or pull request.
+
+        On a pull request, --revision pins the comment to one of its commits. Comments pinned to the same commit form a thread.
+
+        Examples:
+
+            tangled comment create 42 -b "I see this too"
+
+            # Include a screenshot in the body
+            tangled comment create 42 -b "before: ![the menu](shot.png)" -a shot.png
+
+            # Comment on the commit you have checked out
+            tangled comment create 17 -b "this breaks the build" --revision HEAD
+  - name: reply
+    description: Reply to a comment on an issue
+    flags:
+      -a, --attach=*: Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end
+      -b, --body=: Body in Markdown, or - to read it from stdin
+      -h, --help: Print help (see more with '--help')
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        attach:
+        - $files
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Reply to a comment on an issue.
+
+        Replies are only one level deep, so you can't reply to a reply. Comments on pull requests don't take replies: to continue a thread there, pin your comment to the same commit with `tangled comment create --revision`.
+
+        Examples:
+
+            tangled comment reply 3mzcomment222 -b "good catch, fixed"
+
+            # A comment's web link works too
+            tangled comment reply 'https://tangled.org/alice/core/issues/42#comment-3mzcomment222' -b thanks
+  - name: edit
+    description: Edit the body or pin of a comment
+    flags:
+      -a, --attach=*: Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end
+      -b, --body=: New body in Markdown, or - to read it from stdin
+      -h, --help: Print help (see more with '--help')
+      -r, --revision=: Pin the comment to a commit of the pull request, or move its pin
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      --unpin: Remove the comment's pin
+      -V, --version: Print version
+    completion:
+      flag:
+        attach:
+        - $files
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Edit the body or pin of a comment.
+
+        Replies are set when a comment is created and cannot be changed. To continue a thread on a pull request, pin the comment to the same commit.
+
+        Examples:
+
+            tangled comment edit 3mzcomment222 -b "the fix is in 4a0de78"
+
+            # Move the pin to the commit you have checked out
+            tangled comment edit 3mzpinned2222 --revision HEAD
+  - name: delete
+    aliases:
+    - rm
+    description: Delete a comment
+    flags:
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: view
+    aliases:
+    - show
+    description: Show a comment
+    flags:
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+      --web: Open it in the browser instead of printing it
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
+    commands:
+    - name: create
+      description: Comment on an issue or pull request
+    - name: reply
+      description: Reply to a comment on an issue
+    - name: edit
+      description: Edit the body or pin of a comment
+    - name: delete
+      description: Delete a comment
+    - name: view
+      description: Show a comment
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+- name: reaction
+  aliases:
+  - reactions
+  description: Work with reactions
+  flags:
+    -h, --help: Print help
+    -V, --version: Print version
+  completion:
+    flag:
+      color:
+      - auto
+      - always
+      - never
+      config-file:
+      - $files
+  commands:
+  - name: create
+    aliases:
+    - new
+    description: React to an issue, pull request or comment
+    flags:
+      -h, --help: Print help (see more with '--help')
+      --on=: 'Issue or pull request to react to: a number like 42, a record key, a Tangled URL or an AT URI'
+      --on-comment=: 'Comment to react to: a record key, an AT URI, or a Tangled URL ending in #comment-RKEY'
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        React to an issue, pull request or comment.
+
+        Use --on for an issue or pull request, and --on-comment for a comment. Their IDs can look alike, so the flag says which kind you mean.
+
+        Examples:
+
+            tangled reaction create rocket --on 42
+            tangled reaction create 👀 --on-comment 3mzcomment222
+  - name: delete
+    aliases:
+    - rm
+    description: Delete a reaction
+    flags:
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
+    commands:
+    - name: create
+      description: React to an issue, pull request or comment
+    - name: delete
+      description: Delete a reaction
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+- name: repo
+  aliases:
+  - repos
+  - repository
+  description: Work with repositories
+  flags:
+    -h, --help: Print help
+    -V, --version: Print version
+  completion:
+    flag:
+      color:
+      - auto
+      - always
+      - never
+      config-file:
+      - $files
+  commands:
+  - name: view
+    aliases:
+    - show
+    description: Show the repository
+    flags:
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: set-default
+    description: Choose which remote to use in this checkout
+    flags:
+      -h, --help: Print help (see more with '--help')
+      --unset: Forget the stored choice
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Choose which remote to use in this checkout.
+
+        The choice is stored as remote.<name>.tangled-resolved in the git config. Without a remote name, it lists the remotes you can choose from.
+  - name: edit
+    description: Edit the description, website, spindle or topics of the repository
+    flags:
+      --add-topic=*: Add a topic (can be repeated)
+      -d, --description=: New description, or - to read it from stdin
+      -h, --help: Print help (see more with '--help')
+      --no-description: Remove the description
+      --no-spindle: Remove the spindle
+      --no-topics: Remove all topics
+      --no-website: Remove the website
+      --remove-topic=*: Remove a topic (can be repeated)
+      --spindle=: 'New spindle: a did:web or a URL'
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      --topic=*: Replace the topics (can be repeated)
+      -V, --version: Print version
+      --website=: New website URL
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Edit the description, website, spindle or topics of the repository.
+
+        Only the owner can edit them. The manifest is read from the knot, changed, and written back.
+  - name: create
+    aliases:
+    - new
+    description: Create a repository on a knot
+    flags:
+      --default-branch=: 'Default branch [default: chosen by the knot]'
+      -d, --description=: Description, or - to read it from stdin
+      -h, --help: Print help (see more with '--help')
+      --knot=: 'Knot to host the repository [config: repo.default-knot]'
+      --spindle=: 'Spindle: a did:web or a URL'
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      --topic=*: Topic (can be repeated)
+      -V, --version: Print version
+      --visibility=:
+        description: Who can access the repository
+        default: public
+      --website=: Website URL
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+        visibility:
+        - "public\tAny account, and anyone without an account"
+        - "private\tThe owner and the collaborators of the repository"
+    documentation:
+      command: |-
+        Create a repository on a knot.
+
+        The knot creates the repository and its DID, then the repository is declared on your PDS. If the declaration fails, the repository is deleted from the knot again.
+  - name: fork
+    description: Fork the repository to your account
+    flags:
+      -h, --help: Print help (see more with '--help')
+      --knot=: 'Knot to host the fork [config: repo.default-knot]'
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Fork the repository to your account.
+
+        The knot clones the repository into a new one, then the fork is declared on your PDS. If the declaration fails, the fork is deleted from the knot again. By default the fork has the same name as the repository.
+
+        Examples:
+
+            # Fork the repository of this checkout to the knot from repo.default-knot
+            tangled repo fork
+
+            # Fork another repository under a different name
+            tangled repo fork -R tangled.org/core --knot knot.example.com my-core
+  - name: delete
+    aliases:
+    - rm
+    description: Delete the repository
+    flags:
+      -h, --help: Print help (see more with '--help')
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+      --yes: Don't ask to confirm the name of the repository
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Delete the repository.
+
+        Only the owner can delete it. The declaration is deleted from your PDS first, then the repository from its knot. If the knot fails, retry later with `tangled repo delete -R DID`.
+  - name: collaborator
+    aliases:
+    - collab
+    - collaborators
+    description: Work with the collaborators of the repository
+    flags:
+      -h, --help: Print help (see more with '--help')
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Work with the collaborators of the repository.
+
+        A collaborator can push to the repository, and maintain its issues, pull requests and CI secrets. The repository's knot stores the collaborators. To add or remove a collaborator, log in as the owner. You can list them without logging in.
+
+        Examples:
+
+            tangled repo collaborator add bob.tngl.sh
+
+            tangled repo collaborator list
+
+            # Remove by handle or by DID
+            tangled repo collaborator remove bob.tngl.sh
+            tangled repo collaborator remove did:plc:z72i7hdynmk6r22z27h6tvur
+    commands:
+    - name: list
+      aliases:
+      - ls
+      description: List collaborators, newest first
+      flags:
+        -h, --help: Print help (see more with '--help')
+        -L, --limit=:
+          description: Limit the number of results, up to 1000
+          default: '30'
+        --order=:
+          description: Show the newest or oldest first
+          default: newest
+        -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+        -V, --version: Print version
+      completion:
+        flag:
+          color:
+          - auto
+          - always
+          - never
+          config-file:
+          - $files
+          order:
+          - newest
+          - oldest
+      documentation:
+        command: |-
+          List collaborators, newest first.
+
+          The list leaves out the owner of the repository.
+    - name: add
+      aliases:
+      - create
+      - new
+      description: Add a collaborator
+      flags:
+        -h, --help: Print help (see more with '--help')
+        -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+        -V, --version: Print version
+      completion:
+        flag:
+          color:
+          - auto
+          - always
+          - never
+          config-file:
+          - $files
+      documentation:
+        command: |-
+          Add a collaborator.
+
+          The collaborator can push to the repository as soon as the knot writes the record.
+    - name: remove
+      aliases:
+      - rm
+      - delete
+      description: Remove a collaborator
+      flags:
+        -h, --help: Print help (see more with '--help')
+        -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+        -V, --version: Print version
+      completion:
+        flag:
+          color:
+          - auto
+          - always
+          - never
+          config-file:
+          - $files
+      documentation:
+        command: |-
+          Remove a collaborator.
+
+          The account can't push to the repository any more. Its issues, pull requests and comments stay.
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+      commands:
+      - name: list
+        description: List collaborators, newest first
+      - name: add
+        description: Add a collaborator
+      - name: remove
+        description: Remove a collaborator
+      - name: help
+        description: Print this message or the help of the given subcommand(s)
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
+    commands:
+    - name: view
+      description: Show the repository
+    - name: set-default
+      description: Choose which remote to use in this checkout
+    - name: edit
+      description: Edit the description, website, spindle or topics of the repository
+    - name: create
+      description: Create a repository on a knot
+    - name: fork
+      description: Fork the repository to your account
+    - name: delete
+      description: Delete the repository
+    - name: collaborator
+      description: Work with the collaborators of the repository
+      commands:
+      - name: list
+        description: List collaborators, newest first
+      - name: add
+        description: Add a collaborator
+      - name: remove
+        description: Remove a collaborator
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+- name: pipeline
+  aliases:
+  - pipelines
+  description: Work with CI pipelines
+  flags:
+    -h, --help: Print help (see more with '--help')
+    -V, --version: Print version
+  completion:
+    flag:
+      color:
+      - auto
+      - always
+      - never
+      config-file:
+      - $files
+  documentation:
+    command: |-
+      Work with CI pipelines.
+
+      Pipelines run on the spindle that the repository's settings name. You can read them without logging in.
+
+      Examples:
+
+          # List the last 30 pipelines
+          tangled pipeline list
+
+          # List the pipelines of the commit you have checked out
+          tangled pipeline list --revision HEAD
+
+          # Follow a pipeline, and fail if any workflow fails
+          tangled pipeline logs -p 3mzcmrxt3wqeh --exit-status
+
+          # Show the latest pipeline on the default branch
+          tangled pipeline status
+
+          # Start the manual workflows on the commit you have checked out
+          tangled pipeline trigger --input ENVIRONMENT=staging
+
+          # Run the failed workflows of a pipeline again
+          tangled pipeline retry 3mzcmrxt3wqeh --failed
+  commands:
+  - name: list
+    aliases:
+    - ls
+    description: List pipelines, newest first
+    flags:
+      -h, --help: Print help
+      -L, --limit=:
+        description: Limit the number of pipelines, up to 1000
+        default: '30'
+      -r, --revision=*: 'Only pipelines for this commit: a hash, branch or HEAD, resolved in this checkout (can be repeated)'
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -t, --trigger=*: Only pipelines started by these events (can be repeated or comma-separated)
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+        trigger:
+        - push
+        - pull-request
+        - manual
+        - schedule
+  - name: view
+    aliases:
+    - show
+    description: Show a pipeline and the status of its workflows
+    flags:
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+      --web: Open it in the browser instead of printing it
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: logs
+    description: Stream a pipeline's logs until its workflows finish
+    flags:
+      --exit-status: Exit with status 1 if any workflow didn't succeed
+      -h, --help: Print help (see more with '--help')
+      --json: Print each log frame as a line of JSON
+      -p, --pipeline!=: Pipeline ID, as shown by `tangled pipeline list`
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Stream a pipeline's logs until its workflows finish.
+
+        The spindle sends every line from the start, then follows the workflows while they run. With more than one workflow, each line is prefixed with the name of its workflow.
+  - name: status
+    description: Show the latest pipeline on a branch
+    flags:
+      -b, --branch=: Branch to show, instead of the default branch
+      --exit-status: Exit with status 1 if the pipeline didn't succeed
+      -h, --help: Print help (see more with '--help')
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Show the latest pipeline on a branch.
+
+        The branch is the default branch of the repository, unless you pass --branch. The pipeline is the newest one that ran on the commit at the tip of the branch.
+  - name: trigger
+    description: Start the manual workflows on a commit
+    flags:
+      -h, --help: Print help (see more with '--help')
+      -i, --input=*: Input for the workflows, given to them as TANGLED_INPUT_<KEY> (can be repeated)
+      --ref=: Ref the commit came from, such as main or refs/tags/v1
+      -r, --revision=:
+        description: 'Commit to run on: a hash, branch, tag or HEAD'
+        default: HEAD
+      -V, --version: Print version
+      -w, --workflow=*: Only this workflow, such as deploy.yml (can be repeated)
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Start the manual workflows on a commit.
+
+        Only workflows with the manual trigger can be started. The ID of each pipeline that the spindle starts is printed.
+
+        Without --ref, the ref is the branch or tag that --revision names, or else the branch or tag of the repository whose tip is the commit, preferring the default branch.
+  - name: cancel
+    description: Cancel a pipeline, or some of its workflows
+    flags:
+      -h, --help: Print help
+      -V, --version: Print version
+      -w, --workflow=*: Only this workflow, such as build.yml (can be repeated)
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: approve
+    description: Approve a pipeline whose workflows are waiting for approval
+    flags:
+      -h, --help: Print help
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: retry
+    aliases:
+    - rerun
+    description: Run a pipeline again, or some of its workflows
+    flags:
+      --failed: Only the workflows that failed, timed out or were cancelled
+      -h, --help: Print help (see more with '--help')
+      -V, --version: Print version
+      -w, --workflow=*: Only this workflow, such as build.yml (can be repeated)
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Run a pipeline again, or some of its workflows.
+
+        The spindle starts a new pipeline and leaves the original one as it was. The ID of the new pipeline is printed.
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
+    commands:
+    - name: list
+      description: List pipelines, newest first
+    - name: view
+      description: Show a pipeline and the status of its workflows
+    - name: logs
+      description: Stream a pipeline's logs until its workflows finish
+    - name: status
+      description: Show the latest pipeline on a branch
+    - name: trigger
+      description: Start the manual workflows on a commit
+    - name: cancel
+      description: Cancel a pipeline, or some of its workflows
+    - name: approve
+      description: Approve a pipeline whose workflows are waiting for approval
+    - name: retry
+      description: Run a pipeline again, or some of its workflows
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+- name: secret
+  aliases:
+  - secrets
+  description: Work with CI secrets
+  flags:
+    -h, --help: Print help (see more with '--help')
+    -V, --version: Print version
+  completion:
+    flag:
+      color:
+      - auto
+      - always
+      - never
+      config-file:
+      - $files
+  documentation:
+    command: |-
+      Work with CI secrets.
+
+      Secrets are values that your workflows need but that shouldn't live in the repository, such as a deploy token. The repository's spindle stores them, and exposes each one to every workflow step as an environment variable named after its key.
+
+      Log in as the owner or a collaborator, even to list secrets. No one can read a value back, including the account that added it.
+
+      Examples:
+
+          # Prompt for the value without echoing it
+          tangled secret add DEPLOY_TOKEN
+
+          # Or pipe it in
+          cat token.txt | tangled secret add DEPLOY_TOKEN
+
+          tangled secret list
+          tangled secret delete DEPLOY_TOKEN
+  commands:
+  - name: list
+    aliases:
+    - ls
+    description: List secret keys, never their values
+    flags:
+      -h, --help: Print help
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: add
+    aliases:
+    - create
+    - new
+    description: Add a secret
+    flags:
+      -h, --help: Print help (see more with '--help')
+      --value=: Value of the secret; other programs on this machine can see command arguments, so prefer stdin
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Add a secret.
+
+        The value comes from --value, or else from stdin. On a terminal, the prompt doesn't echo the value. From a pipe, one trailing newline is stripped, so `echo token | tangled secret add KEY` stores `token`.
+
+        You can't change a secret. To give one a new value, delete it and add it again.
+  - name: delete
+    aliases:
+    - rm
+    description: Delete a secret
+    flags:
+      -h, --help: Print help
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
+    commands:
+    - name: list
+      description: List secret keys, never their values
+    - name: add
+      description: Add a secret
+    - name: delete
+      description: Delete a secret
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+- name: artifact
+  aliases:
+  - artifacts
+  description: Work with artifacts
+  flags:
+    -h, --help: Print help (see more with '--help')
+    -V, --version: Print version
+  completion:
+    flag:
+      color:
+      - auto
+      - always
+      - never
+      config-file:
+      - $files
+  documentation:
+    command: |-
+      Work with artifacts.
+
+      An artifact is a file attached to a tag, such as a release build. The repository's knot stores both the file and its record. To upload or delete, log in as an account that can triage the repository. You can list artifacts without logging in.
+
+      Examples:
+
+          tangled artifact upload --tag v1.2.0 dist/core-1.2.tar.gz dist/core-1.2.zip
+
+          tangled artifact list --tag v1.2.0
+
+          # Delete by name on the tag, or by the ID from `tangled artifact list`
+          tangled artifact delete --tag v1.2.0 core-1.2.zip
+          tangled artifact delete 3mzcmrxt3wqeh
+  commands:
+  - name: list
+    aliases:
+    - ls
+    description: List artifacts, of the repository or of one tag
+    flags:
+      -h, --help: Print help
+      -L, --limit=:
+        description: Limit the number of results, up to 1000
+        default: '30'
+      --order=:
+        description: Show the newest or oldest first
+        default: newest
+      --tag=: Only artifacts of this tag
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+        order:
+        - newest
+        - oldest
+  - name: upload
+    description: Upload files and attach them to a tag
+    flags:
+      -h, --help: Print help (see more with '--help')
+      --name=: Name of the artifact, if not the file name (only with a single file)
+      --tag!=: Tag to attach the files to
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+      positionalany:
+      - $files
+    documentation:
+      command: |-
+        Upload files and attach them to a tag.
+
+        Each file is uploaded to the knot, then an artifact record that points at the tag's commit is written. If a file fails, the upload stops, and the files before it stay attached.
+  - name: delete
+    aliases:
+    - rm
+    description: Delete an artifact
+    flags:
+      -h, --help: Print help (see more with '--help')
+      --tag=: Look the artifact up by its name on this tag
+      -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    documentation:
+      command: |-
+        Delete an artifact by its ID, or by its name on a tag.
+
+        Without --tag, ARTIFACT is the artifact's ID, as shown by `tangled artifact list`, or its AT URI. With --tag, ARTIFACT is the file name on that tag.
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
+    commands:
+    - name: list
+      description: List artifacts, of the repository or of one tag
+    - name: upload
+      description: Upload files and attach them to a tag
+    - name: delete
+      description: Delete an artifact
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+- name: config
+  description: Work with config options
+  flags:
+    -h, --help: Print help (see more with '--help')
+    -V, --version: Print version
+  completion:
+    flag:
+      color:
+      - auto
+      - always
+      - never
+      config-file:
+      - $files
+  documentation:
+    command: |-
+      Work with config options.
+
+      Settings are read in this order, and later ones take precedence: built-in defaults, NO_COLOR and PAGER, the user config file, TANGLED_* environment variables, then --config-file, --config and flags such as --color.
+
+      Examples:
+
+          # Show every option you've set, and where you set it
+          tangled config list --show-origin
+
+          # Show the template that `tangled issue list` uses
+          tangled config get templates.default.ticket_list
+  commands:
+  - name: list
+    aliases:
+    - ls
+    description: List config options as NAME = VALUE
+    flags:
+      -h, --help: Print help
+      --include-defaults: Include the built-in defaults
+      --show-origin: Show where each option was set
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: get
+    description: Print the value of a config option
+    flags:
+      -h, --help: Print help
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: path
+    description: Print the path to the user config file
+    flags:
+      -h, --help: Print help
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: templates
+    description: Describe the template types, functions and methods
+    flags:
+      -h, --help: Print help
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
+    commands:
+    - name: list
+      description: List config options as NAME = VALUE
+    - name: get
+      description: Print the value of a config option
+    - name: path
+      description: Print the path to the user config file
+    - name: templates
+      description: Describe the template types, functions and methods
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+- name: util
+  description: Low-level utilities
+  flags:
+    -h, --help: Print help
+    -V, --version: Print version
+  completion:
+    flag:
+      color:
+      - auto
+      - always
+      - never
+      config-file:
+      - $files
+  commands:
+  - name: attestation
+    aliases:
+    - attest
+    - attestations
+    description: Work with pending attestations
+    flags:
+      -h, --help: Print help
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    commands:
+    - name: pending
+      description: List attestations that are waiting to be written
+      flags:
+        -h, --help: Print help
+        -V, --version: Print version
+      completion:
+        flag:
+          color:
+          - auto
+          - always
+          - never
+          config-file:
+          - $files
+    - name: flush
+      description: Write pending attestations to your PDS
+      flags:
+        -h, --help: Print help (see more with '--help')
+        -V, --version: Print version
+      completion:
+        flag:
+          color:
+          - auto
+          - always
+          - never
+          config-file:
+          - $files
+      documentation:
+        command: |-
+          Write pending attestations to your PDS.
+
+          An attestation is a record on your PDS that confirms a write you made on a knot. When one can't be written, `write.on-attest-failure = "defer"` keeps the write on the knot and queues the attestation here, so you can retry later.
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+      commands:
+      - name: pending
+        description: List attestations that are waiting to be written
+      - name: flush
+        description: Write pending attestations to your PDS
+      - name: help
+        description: Print this message or the help of the given subcommand(s)
+  - name: api
+    description: Call an XRPC method on the appview and print the JSON response
+    flags:
+      -f, --field=*: Query parameter for GET, or JSON field for POST (can be repeated)
+      -h, --help: Print help
+      -X, --method=:
+        description: HTTP method
+        default: get
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+        method:
+        - get
+        - post
+  - name: event
+    aliases:
+    - events
+    description: Work with record events
+    flags:
+      -h, --help: Print help
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+    commands:
+    - name: listen
+      description: Print the repository's live record events as JSON, one per line
+      flags:
+        --collection=*: 'Only events in these collections: refs, ticket, comment, reaction, artifact or patch (can be repeated or comma-separated)'
+        --count=: 'Exit after this many events [default: 1]'
+        --cursor=: Start from this Jetstream cursor, the time_us of an earlier event
+        --follow: Keep listening until interrupted
+        -h, --help: Print help
+        --jetstream=: 'Jetstream to listen to [default: wss://index.tangled.network/subscribe]'
+        --no-reconnect: Exit when the connection closes instead of reconnecting
+        --pretty: Pretty-print each event
+        --ticket=: 'Only events for this issue or pull request: a number like 42, a record key, a Tangled URL or an AT URI'
+        --timeout=: Exit with status 8 if the events don't arrive within this many seconds
+        -V, --version: Print version
+      completion:
+        flag:
+          color:
+          - auto
+          - always
+          - never
+          config-file:
+          - $files
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+      commands:
+      - name: listen
+        description: Print the repository's live record events as JSON, one per line
+      - name: help
+        description: Print this message or the help of the given subcommand(s)
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
+    commands:
+    - name: attestation
+      description: Work with pending attestations
+      commands:
+      - name: pending
+        description: List attestations that are waiting to be written
+      - name: flush
+        description: Write pending attestations to your PDS
+    - name: api
+      description: Call an XRPC method on the appview and print the JSON response
+    - name: event
+      description: Work with record events
+      commands:
+      - name: listen
+        description: Print the repository's live record events as JSON, one per line
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+- name: git
+  description: Commands for git to run
+  hidden: true
+  flags:
+    -h, --help: Print help
+    -V, --version: Print version
+  completion:
+    flag:
+      color:
+      - auto
+      - always
+      - never
+      config-file:
+      - $files
+  commands:
+  - name: credential
+    description: Act as a git credential helper that answers with a push token
+    flags:
+      -h, --help: Print help
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+      positional:
+      - - get
+        - store
+        - erase
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
+    commands:
+    - name: credential
+      description: Act as a git credential helper that answers with a push token
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+- name: __generate
+  description: Generate man pages, completions and docs
+  hidden: true
+  flags:
+    -h, --help: Print help
+    -V, --version: Print version
+  completion:
+    flag:
+      color:
+      - auto
+      - always
+      - never
+      config-file:
+      - $files
+  commands:
+  - name: man
+    description: Write man pages into a directory
+    flags:
+      -h, --help: Print help
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+      positional:
+      - - $files
+  - name: completions
+    description: Write a shell completion script into a directory
+    flags:
+      -h, --help: Print help
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+      positional:
+      - - bash
+        - elvish
+        - fish
+        - powershell
+        - zsh
+      - - $files
+  - name: markdown
+    description: Write the command reference as Markdown
+    flags:
+      -h, --help: Print help
+      -V, --version: Print version
+    completion:
+      flag:
+        color:
+        - auto
+        - always
+        - never
+        config-file:
+        - $files
+      positional:
+      - - $files
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
+    commands:
+    - name: man
+      description: Write man pages into a directory
+    - name: completions
+      description: Write a shell completion script into a directory
+    - name: markdown
+      description: Write the command reference as Markdown
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+- name: help
+  description: Print this message or the help of the given subcommand(s)
+  commands:
+  - name: auth
+    description: Work with authentication
+    commands:
+    - name: login
+      description: Log in through your PDS in the browser
+    - name: status
+      description: List the accounts you're logged in as, and refresh the session if needed
+    - name: dir
+      description: Print the directory where logins are stored
+    - name: switch
+      description: Choose the account that commands act as by default
+    - name: logout
+      description: Log out and delete the session from this machine
+    - name: setup-git
+      description: Configure git to push to this repository over HTTPS
+  - name: issue
+    description: Work with issues
+    commands:
+    - name: list
+      description: List issues
+    - name: view
+      description: Show an issue
+    - name: create
+      description: Create an issue
+    - name: edit
+      description: Edit the title or body of an issue
+    - name: close
+      description: Close an issue
+    - name: reopen
+      description: Reopen a closed issue
+    - name: delete
+      description: Delete an issue
+  - name: pull
+    description: Work with pull requests
+    commands:
+    - name: list
+      description: List pull requests
+    - name: view
+      description: Show a pull request
+    - name: create
+      description: Create a pull request from a commit
+    - name: edit
+      description: Edit the title or body of a pull request
+    - name: close
+      description: Close a pull request
+    - name: reopen
+      description: Reopen a closed pull request
+    - name: merge
+      description: Merge a pull request into its target branch
+    - name: resubmit
+      description: Submit a new version of a pull request's commits
+    - name: delete
+      description: Delete a pull request
+  - name: comment
+    description: Work with comments
+    commands:
+    - name: create
+      description: Comment on an issue or pull request
+    - name: reply
+      description: Reply to a comment on an issue
+    - name: edit
+      description: Edit the body or pin of a comment
+    - name: delete
+      description: Delete a comment
+    - name: view
+      description: Show a comment
+  - name: reaction
+    description: Work with reactions
+    commands:
+    - name: create
+      description: React to an issue, pull request or comment
+    - name: delete
+      description: Delete a reaction
+  - name: repo
+    description: Work with repositories
+    commands:
+    - name: view
+      description: Show the repository
+    - name: set-default
+      description: Choose which remote to use in this checkout
+    - name: edit
+      description: Edit the description, website, spindle or topics of the repository
+    - name: create
+      description: Create a repository on a knot
+    - name: fork
+      description: Fork the repository to your account
+    - name: delete
+      description: Delete the repository
+    - name: collaborator
+      description: Work with the collaborators of the repository
+      commands:
+      - name: list
+        description: List collaborators, newest first
+      - name: add
+        description: Add a collaborator
+      - name: remove
+        description: Remove a collaborator
+  - name: pipeline
+    description: Work with CI pipelines
+    commands:
+    - name: list
+      description: List pipelines, newest first
+    - name: view
+      description: Show a pipeline and the status of its workflows
+    - name: logs
+      description: Stream a pipeline's logs until its workflows finish
+    - name: status
+      description: Show the latest pipeline on a branch
+    - name: trigger
+      description: Start the manual workflows on a commit
+    - name: cancel
+      description: Cancel a pipeline, or some of its workflows
+    - name: approve
+      description: Approve a pipeline whose workflows are waiting for approval
+    - name: retry
+      description: Run a pipeline again, or some of its workflows
+  - name: secret
+    description: Work with CI secrets
+    commands:
+    - name: list
+      description: List secret keys, never their values
+    - name: add
+      description: Add a secret
+    - name: delete
+      description: Delete a secret
+  - name: artifact
+    description: Work with artifacts
+    commands:
+    - name: list
+      description: List artifacts, of the repository or of one tag
+    - name: upload
+      description: Upload files and attach them to a tag
+    - name: delete
+      description: Delete an artifact
+  - name: config
+    description: Work with config options
+    commands:
+    - name: list
+      description: List config options as NAME = VALUE
+    - name: get
+      description: Print the value of a config option
+    - name: path
+      description: Print the path to the user config file
+    - name: templates
+      description: Describe the template types, functions and methods
+  - name: util
+    description: Low-level utilities
+    commands:
+    - name: attestation
+      description: Work with pending attestations
+      commands:
+      - name: pending
+        description: List attestations that are waiting to be written
+      - name: flush
+        description: Write pending attestations to your PDS
+    - name: api
+      description: Call an XRPC method on the appview and print the JSON response
+    - name: event
+      description: Work with record events
+      commands:
+      - name: listen
+        description: Print the repository's live record events as JSON, one per line
+  - name: git
+    description: Commands for git to run
+    hidden: true
+    commands:
+    - name: credential
+      description: Act as a git credential helper that answers with a push token
+  - name: __generate
+    description: Generate man pages, completions and docs
+    hidden: true
+    commands:
+    - name: man
+      description: Write man pages into a directory
+    - name: completions
+      description: Write a shell completion script into a directory
+    - name: markdown
+      description: Write the command reference as Markdown
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
