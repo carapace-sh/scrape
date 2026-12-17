@@ -1,0 +1,306 @@
+diff --git a/src/cli.mts b/src/cli.mts
+index b56c5d5..ec966d5 100755
+--- a/src/cli.mts
++++ b/src/cli.mts
+@@ -11,6 +11,7 @@ import { logger } from '@socketsecurity/registry/lib/logger'
+ import { rootAliases, rootCommands } from './commands.mts'
+ import constants from './constants.mts'
+ import { AuthError, InputError, captureException } from './utils/errors.mts'
++import { carapaceBegin, carapaceEnd } from './utils/carapace-spec.mts'
+ import { failMsgWithBadge } from './utils/fail-msg-with-badge.mts'
+ import { meowWithSubcommands } from './utils/meow-with-subcommands.mts'
+ import { runSelfUpdateCheck } from './utils/self-update.mts'
+@@ -29,9 +30,27 @@ const __filename = fileURLToPath(import.meta.url)
+ const cliStartTime = Date.now()
+ 
+ // Set up telemetry exit handlers early to catch all exit scenarios.
+-setupTelemetryExitHandlers()
++const carapace = process.argv[2] === '_carapace'
++if (!carapace) {
++  setupTelemetryExitHandlers()
++}
+ 
+ void (async () => {
++  if (carapace) {
++    carapaceBegin()
++    await meowWithSubcommands(
++      {
++        name: constants.SOCKET_CLI_BIN_NAME,
++        argv: [],
++        importMeta: { url: `${pathToFileURL(__filename)}` } as ImportMeta,
++        subcommands: rootCommands,
++      },
++      { aliases: rootAliases },
++    )
++    carapaceEnd()
++    return
++  }
++
+   // Track CLI start for telemetry.
+   await trackCliStart(process.argv)
+ 
+diff --git a/src/utils/carapace-spec.mts b/src/utils/carapace-spec.mts
+new file mode 100644
+index 0000000..b93ad02
+--- /dev/null
++++ b/src/utils/carapace-spec.mts
+@@ -0,0 +1,214 @@
++/**
++ * @fileoverview Prints a carapace spec (https://carapace.sh) for the CLI.
++ *
++ * Commands declare their flags inside run(), so the tree is discovered by
++ * running every command with no arguments: meowOrExit() and
++ * meowWithSubcommands() hand their config to this module instead of parsing.
++ * Used by `socket _carapace spec`.
++ */
++
++import process from 'node:process'
++
++import { stringify } from 'yaml'
++
++import { camelToKebab } from './strings.mts'
++
++import type { MeowFlags } from '../flags.mts'
++import type {
++  CliAliases,
++  CliCommandConfig,
++  CliSubcommand,
++} from './meow-with-subcommands.mts'
++
++interface SpecNode {
++  name: string
++  description: string
++  hidden?: boolean
++  aliases?: string[]
++  parsing?: string
++  flags?: Record<string, string>
++  commands?: SpecNode[]
++}
++
++// Thrown by the leaf hook so run() never reaches the command's real work.
++class CarapaceStop extends Error {}
++
++// Commands that hand their argv to another program without meow.
++const PASSTHROUGH = new Set(['patch'])
++
++const ROOT_DESCRIPTION = 'Command-line interface for socket.dev security analysis'
++
++let walking = false
++let captured: SpecNode | undefined
++let failed = false
++let realWrite: typeof process.stdout.write | undefined
++
++function warn(message: string): void {
++  process.stderr.write(`carapace: ${message}\n`)
++}
++
++export function isCarapaceWalking(): boolean {
++  return walking
++}
++
++export function carapaceBegin(): void {
++  walking = true
++  // Only the spec may reach stdout.
++  realWrite = process.stdout.write.bind(process.stdout)
++  process.stdout.write = ((chunk: any, ...args: any[]) =>
++    (process.stderr.write as any)(chunk, ...args)) as typeof process.stdout.write
++}
++
++export function carapaceEnd(): void {
++  walking = false
++  process.stdout.write = realWrite!
++  if (!captured || failed) {
++    process.exitCode = 1
++    return
++  }
++  const root: SpecNode = {
++    ...captured,
++    name: 'socket',
++    description: captured.description || ROOT_DESCRIPTION,
++  }
++  process.stdout.write(stringify(root, { lineWidth: 0 }))
++  process.exitCode = 0
++}
++
++function specFlags(flags: MeowFlags, where: string): Record<string, string> {
++  const entries = Object.entries(flags)
++  // Carapace rejects a shorthand that is used twice, and commands do reuse
++  // them (-m for --markdown and --commit-message). Visible flags claim theirs
++  // first. Multi-character shorthands (-pr) are not POSIX, so they are skipped.
++  const shorthands = new Map<string, string>()
++  const owners = new Map<string, string>()
++  for (const hiddenPass of [false, true]) {
++    for (const [key, flag] of entries) {
++      const short = flag.shortFlag
++      if (!short || short.length !== 1 || !!flag.hidden !== hiddenPass) {
++        continue
++      }
++      const owner = owners.get(short)
++      if (owner) {
++        if (!hiddenPass) {
++          warn(`${where}: -${short} for --${camelToKebab(key)} dropped, --${owner} has it`)
++        }
++        continue
++      }
++      owners.set(short, camelToKebab(key))
++      shorthands.set(key, short)
++    }
++  }
++  const result: Record<string, string> = {}
++  for (const [key, flag] of entries) {
++    const long = `--${camelToKebab(key)}`
++    const hidden = flag.hidden ? '&' : ''
++    const arg = flag.type === 'boolean' ? '' : '='
++    const multiple = flag.isMultiple ? '*' : ''
++    const short = shorthands.has(key) ? `-${shorthands.get(key)}, ` : ''
++    result[`${short}${long}${arg}${multiple}${hidden}`] = flag.description ?? ''
++    // meow accepts --no-<flag> for booleans, and it is the useful form when
++    // the default is true.
++    if (flag.type === 'boolean' && flag.default === true) {
++      result[`--no-${camelToKebab(key)}${hidden}`] = `Disable ${long}`
++    }
++  }
++  return result
++}
++
++function toNode(
++  description: string,
++  flags: MeowFlags,
++  where: string,
++): SpecNode {
++  const node: SpecNode = { name: '', description }
++  const specified = specFlags(flags, where)
++  if (Object.keys(specified).length) {
++    node.flags = specified
++  }
++  return node
++}
++
++/**
++ * Hook for meowOrExit(): record a leaf command and stop its run().
++ */
++export function carapaceLeaf(parentName: string, config: CliCommandConfig): never {
++  captured = toNode(
++    config.description,
++    config.flags,
++    `${parentName} ${config.commandName}`,
++  )
++  throw new CarapaceStop()
++}
++
++/**
++ * Hook for meowWithSubcommands(): record a command group and walk its children.
++ */
++export async function carapaceGroup(options: {
++  name: string
++  importMeta: ImportMeta
++  subcommands: Record<string, CliSubcommand>
++  aliases: CliAliases
++  description: string | undefined
++  flags: MeowFlags
++}): Promise<void> {
++  const { aliases, description, flags, importMeta, name, subcommands } = options
++  const node = toNode(description ?? '', flags, name)
++  const children: SpecNode[] = []
++
++  for (const [key, sub] of Object.entries(subcommands)) {
++    let child: SpecNode | undefined
++    if (PASSTHROUGH.has(key)) {
++      child = { name: key, description: sub.description, parsing: 'disabled' }
++    } else {
++      captured = undefined
++      try {
++        // eslint-disable-next-line no-await-in-loop
++        await sub.run([], importMeta, { parentName: name })
++      } catch (e) {
++        if (!(e instanceof CarapaceStop)) {
++          failed = true
++          warn(`${name} ${key}: ${e instanceof Error ? e.message : String(e)}`)
++        }
++      }
++      child = captured
++      if (!child) {
++        warn(`${name} ${key}: no flags captured`)
++        child = { name: key, description: sub.description }
++      }
++    }
++    // The parent's entry is authoritative for the name, description and
++    // visibility.
++    const { commands, flags: childFlags, parsing } = child
++    const ordered: SpecNode = { name: key, description: sub.description }
++    if (sub.hidden) {
++      ordered.hidden = true
++    }
++    if (parsing) {
++      ordered.parsing = parsing
++    }
++    if (childFlags) {
++      ordered.flags = childFlags
++    }
++    if (commands) {
++      ordered.commands = commands
++    }
++    children.push(ordered)
++  }
++
++  // Only plain aliases of a sibling; hidden ones are typo-catchers.
++  for (const [alias, def] of Object.entries(aliases)) {
++    if (def.hidden || def.argv.length !== 1) {
++      continue
++    }
++    const target = children.find(c => c.name === def.argv[0])
++    if (target) {
++      ;(target.aliases ??= []).push(alias)
++    }
++  }
++
++  if (children.length) {
++    node.commands = children
++  }
++  captured = node
++}
+diff --git a/src/utils/meow-with-subcommands.mts b/src/utils/meow-with-subcommands.mts
+index 930ff62..66444d8 100644
+--- a/src/utils/meow-with-subcommands.mts
++++ b/src/utils/meow-with-subcommands.mts
+@@ -24,6 +24,11 @@ import {
+   overrideConfigApiToken,
+ } from './config.mts'
+ import { isDebug } from './debug.mts'
++import {
++  carapaceGroup,
++  carapaceLeaf,
++  isCarapaceWalking,
++} from './carapace-spec.mts'
+ import { getFlagListOutput, getHelpListOutput } from './output-formatting.mts'
+ import { socketPackageLink } from './terminal-link.mts'
+ import constants, {
+@@ -422,6 +427,17 @@ export async function meowWithSubcommands(
+     delete flags['version']
+   }
+ 
++  if (isCarapaceWalking()) {
++    return await carapaceGroup({
++      name,
++      importMeta,
++      subcommands,
++      aliases,
++      description: additionalOptions.description,
++      flags,
++    })
++  }
++
+   // This is basically a dry-run parse of cli args and flags. We use this to
+   // determine config overrides and expected output mode.
+   const cli1 = meow({
+@@ -817,6 +833,10 @@ export function meowOrExit(
+   const command = `${parentName} ${cliConfig.commandName}`
+   lastSeenCommand = command
+ 
++  if (isCarapaceWalking()) {
++    carapaceLeaf(parentName, cliConfig)
++  }
++
+   // This exits if .printHelp() is called either by meow itself or by us.
+   const cli = meow({
+     argv,
