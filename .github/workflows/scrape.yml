@@ -83,6 +83,7 @@ jobs:
   scc: {uses: ./.github/workflows/scrape-template.yml, with: {command: scc}}
   sd: {uses: ./.github/workflows/scrape-template.yml, with: {command: sd}}
   skaffold: {uses: ./.github/workflows/scrape-template.yml, with: {command: skaffold}}
+  socket: {uses: ./.github/workflows/scrape-template.yml, with: {command: socket}}
   starship: {uses: ./.github/workflows/scrape-template.yml, with: {command: starship}}
   syft: {uses: ./.github/workflows/scrape-template.yml, with: {command: syft}}
   tangled: {uses: ./.github/workflows/scrape-template.yml, with: {command: tangled}}
