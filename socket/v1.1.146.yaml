@@ -1,0 +1,1307 @@
+name: socket
+description: Command-line interface for socket.dev security analysis
+flags:
+  --banner&: Hide the Socket banner
+  --no-banner&: Disable --banner
+  --compact-header: Use compact single-line header format (auto-enabled in CI)
+  -c, --config=: Override the local config with this JSON
+  --dry-run: Run without uploading
+  -h, --help: Show help
+  --help-full: Show full help including environment variables
+  --max-old-space-size=&: Set Node.js memory limit
+  --max-semi-space-size=&: Set Node.js heap size
+  --spinner&: Hide the console spinner
+  --no-spinner&: Disable --spinner
+  --version: Print the app version
+commands:
+  - name: analytics
+    description: Look up analytics data
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+      -j, --json: Output as JSON
+      -m, --markdown: Output as Markdown
+      --file=: Path to store result, only valid with --json/--markdown
+  - name: audit-log
+    description: Look up the audit log for an organization
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+      -j, --json: Output as JSON
+      -m, --markdown: Output as Markdown
+      --interactive: |-
+        Allow for interactive elements, asking for input.
+        Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+      --no-interactive: Disable --interactive
+      --org=: Force override the organization slug, overrides the default org from config
+      --page=: Result page to fetch
+      --per-page=: Results per page - default is 30
+    aliases:
+      - audit
+  - name: ci
+    description: Alias for `socket scan create --report` (creates report and exits with error if unhealthy)
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+      --auto-manifest: Auto generate manifest files where detected? See autoManifest flag in `socket scan create`
+  - name: cdxgen
+    description: Run cdxgen for SBOM generation
+  - name: config
+    description: Manage Socket CLI configuration
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+    commands:
+      - name: auto
+        description: Automatically discover and set the correct value config item
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+      - name: get
+        description: Get the value of a local CLI config item
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+      - name: list
+        description: Show all local CLI config items and their values
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --full: Show full tokens in plaintext (unsafe)
+      - name: set
+        description: Update the value of a local CLI config item
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+      - name: unset
+        description: Clear the value of a local CLI config item
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+  - name: dependencies
+    description: Search for any dependency that is being used in your organization
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+      --limit=: Maximum number of dependencies returned
+      --offset=: Page number
+      -j, --json: Output as JSON
+      -m, --markdown: Output as Markdown
+    aliases:
+      - deps
+  - name: fix
+    description: Fix CVEs in dependencies
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+      -j, --json: Output as JSON
+      -m, --markdown: Output as Markdown
+      --autopilot: |-
+        Enable auto-merge for pull requests that Socket opens.
+        See GitHub documentation (​https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-auto-merge-for-pull-requests-in-your-repository​) for managing auto-merge for pull requests in your repository.
+      --fix-version=: "Override the version of @coana-tech/cli used for fix analysis. Default: 15.9.1."
+      --apply-fixes&: Compute fixes only, do not apply them. Logs what upgrades would be applied. If combined with --output-file, the output file will contain the upgrades that would be applied.
+      --no-apply-fixes&: Disable --apply-fixes
+      --exclude=*&: Exclude workspaces matching these glob patterns. Can be provided as comma separated values or as multiple flags
+      --exclude-paths=*: "Skip matching paths from the scan entirely: manifests under these paths are not uploaded, and fixes are not applied to workspaces under them. Patterns are anchored micromatch globs matched relative to the target directory (CWD); `data/postgres/pgdata` matches that exact path, `**/pgdata` matches at any depth. Use this to skip directories the current user cannot read so they do not abort manifest collection. Negation patterns (`!path`) are not supported. Accepts a comma-separated value or multiple flags."
+      --include=*: Include workspaces matching these glob patterns. Can be provided as comma separated values or as multiple flags
+      --major-updates&: Allow major version updates. Use --no-major-updates to disable.
+      --no-major-updates&: Disable --major-updates
+      --all: Process all discovered vulnerabilities in local mode. Cannot be used with --id.
+      --id=*: |-
+        Provide a list of vulnerability identifiers to compute fixes for:
+            - GHSA IDs (​https://docs.github.com/en/code-security/security-advisories/working-with-global-security-advisories-from-the-github-advisory-database/about-the-github-advisory-database#about-ghsa-ids​) (e.g., GHSA-xxxx-xxxx-xxxx)
+            - CVE IDs (​https://cve.mitre.org/cve/identifiers/​) (e.g., CVE-2026-1234) - automatically converted to GHSA
+            - PURLs (​https://github.com/package-url/purl-spec​) (e.g., pkg:npm/package@1.0.0) - automatically converted to GHSA
+            Can be provided as comma separated values or as multiple flags. Cannot be used with --all.
+      --pr-limit=: Maximum number of pull requests to create in CI mode (default 10). Has no effect in local mode.
+      --range-style=: |-
+        Define how dependency version ranges are updated in package.json (default 'preserve').
+        Available styles:
+          * pin - Use the exact version (e.g. 1.2.3)
+          * preserve - Retain the existing version range style as-is
+      --output-file=: Path to store upgrades as a JSON file at this path.
+      --minimum-release-age=: Set a minimum age requirement for suggested upgrade versions (e.g., 1h, 2d, 3w). A higher age requirement reduces the risk of upgrading to malicious versions. For example, setting the value to 1 week (1w) gives ecosystem maintainers one week to remove potentially malicious versions.
+      -d, --debug: Enable debug logging in the Coana-based Socket Fix CLI invocation.
+      --disable-external-tool-checks: Disable external tool checks during fix analysis.
+      --ecosystems=*: Limit fix analysis to specific ecosystems. Accepts space- or comma-separated values and is case-insensitive. Defaults to all ecosystems.
+      --package-managers=*: Limit fix analysis to specific package managers within an ecosystem (e.g. NPM, PNPM, YARN, MAVEN, POETRY). Accepts space- or comma-separated values and is case-insensitive. When combined with --ecosystems, an artifact must satisfy both filters.
+      --show-affected-direct-dependencies: List the direct dependencies responsible for introducing transitive vulnerabilities and list the updates required to resolve the vulnerabilities
+      --silence: Silence all output except the final result
+      --auto-merge&: |-
+        Enable auto-merge for pull requests that Socket opens.
+        See GitHub documentation (​https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-auto-merge-for-pull-requests-in-your-repository​) for managing auto-merge for pull requests in your repository.
+      --ghsa=*&: |-
+        Provide a list of vulnerability identifiers to compute fixes for:
+            - GHSA IDs (​https://docs.github.com/en/code-security/security-advisories/working-with-global-security-advisories-from-the-github-advisory-database/about-the-github-advisory-database#about-ghsa-ids​) (e.g., GHSA-xxxx-xxxx-xxxx)
+            - CVE IDs (​https://cve.mitre.org/cve/identifiers/​) (e.g., CVE-2026-1234) - automatically converted to GHSA
+            - PURLs (​https://github.com/package-url/purl-spec​) (e.g., pkg:npm/package@1.0.0) - automatically converted to GHSA
+            Can be provided as comma separated values or as multiple flags. Cannot be used with --all.
+      --max-satisfying&: Use the maximum satisfying version for dependency updates
+      --no-max-satisfying&: Disable --max-satisfying
+      --min-satisfying&: Constrain dependency updates to the minimum satisfying version
+      --pr-check&: Check for an existing PR before attempting a fix
+      --no-pr-check&: Disable --pr-check
+      -p, --purl=*&: |-
+        Provide a list of PURLs (​https://github.com/package-url/purl-spec?tab=readme-ov-file#purl​) to compute fixes for, as either a comma separated value or as
+        multiple flags
+      --test&: Verify the fix by running unit tests
+      --test-script=&: The test script to run for fix attempts (default 'test')
+  - name: install
+    description: Install Socket CLI tab completion
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+    commands:
+      - name: completion
+        description: Install bash completion for Socket CLI
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+  - name: json
+    description: Display the `socket.json` that would be applied for target folder
+    hidden: true
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+  - name: license
+    description: Retrieve the license policy of an organization
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+      -j, --json: Output as JSON
+      -m, --markdown: Output as Markdown
+      --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+      --no-interactive: Disable --interactive
+      --org=: Force override the organization slug, overrides the default org from config
+  - name: login
+    description: Setup Socket CLI with an API token and defaults
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+      --api-base-url=: API server to connect to for login
+      --api-proxy=: Proxy to use when making connection to API server
+  - name: logout
+    description: Socket API logout
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+  - name: manifest
+    description: Generate a dependency manifest for certain ecosystems
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+    commands:
+      - name: auto
+        description: Auto-detect build and attempt to generate manifest file
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          --exclude-paths=*: "List of glob patterns to exclude from the scan, including SCA/SBOM manifest discovery and (when --reach is enabled) full application reachability analysis. Patterns are anchored micromatch globs matched relative to the Socket scan root, which is the command working directory (`--cwd` if set), not the reachability target: `tests` matches only `<cwd>/tests`; use `**/tests` to match at any depth. Negation patterns (`!path`) are not supported. Accepts a comma-separated value or multiple flags."
+          --verbose: Enable debug output (only for auto itself; sub-steps need to have it pre-configured), may help when running into errors
+      - name: bazel
+        description: "[beta] Bazel SBOM support — generate manifest files for a Bazel project (Maven, PyPI)"
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          --bazel=: "Path to bazel/bazelisk binary; default: $(which bazelisk) || $(which bazel)"
+          --bazel-flags=: Flags forwarded to every bazel invocation (single quoted string)
+          --bazel-output-base=: Bazel --output_base for read-only-cache CI environments
+          --bazel-rc=: Path to additional .bazelrc fragments forwarded to bazel
+          --ecosystem=*: "Ecosystem(s) to extract; repeatable. Supported: maven, pypi. Default: maven."
+          --out=: "Output directory for generated manifests; default: ./.socket/bazel-manifests/"
+          --per-repo-timeout=: "Per-hub bazel cquery timeout in milliseconds; default: 120000"
+          --verbose: Emit bounded Bazel diagnostics with argv, duration, exit status, and output sizes
+      - name: cdxgen
+        description: Run cdxgen for SBOM generation
+      - name: conda
+        description: "[beta] Convert a Conda environment.yml file to a python requirements.txt"
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --file=: Input file name (by default for Conda this is "environment.yml"), relative to cwd
+          --stdin: Read the input from stdin (supersedes --file)
+          --out=: Output path (relative to cwd)
+          --stdout: Print resulting requirements.txt to stdout (supersedes --out)
+          --verbose: Print debug messages
+      - name: gradle
+        description: "[beta] Generate a Socket facts file (or `pom.xml` with --pom) for a Gradle/Java/Kotlin/etc project"
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          --bin=: "Location of the gradle binary to use, default: ./gradlew if present, else gradle on PATH"
+          --facts: Emit a Socket facts JSON file (`.socket.facts.json`) describing the resolved dependency graph. This is the default; pass `--pom` to generate `pom.xml` files instead
+          --pom: Generate `pom.xml` manifest file(s) instead of the default Socket facts file (`.socket.facts.json`)
+          --include-configs=: "When generating facts: comma-separated glob patterns matched against Gradle configuration names (case-sensitive; `*`, `?`, and `[...]` wildcards). Only configurations matching at least one pattern are resolved. e.g. `*CompileClasspath,*RuntimeClasspath`. Default: every resolvable configuration"
+          --exclude-configs=: "When generating facts: comma-separated glob patterns; Gradle configurations matching any pattern are skipped (applied after --include-configs)"
+          --exclude-paths=*: "List of glob patterns to exclude from the scan, including SCA/SBOM manifest discovery and (when --reach is enabled) full application reachability analysis. Patterns are anchored micromatch globs matched relative to the Socket scan root, which is the command working directory (`--cwd` if set), not the reachability target: `tests` matches only `<cwd>/tests`; use `**/tests` to match at any depth. Negation patterns (`!path`) are not supported. Accepts a comma-separated value or multiple flags."
+          --ignore-unresolved: "When generating facts: warn on unresolved dependencies instead of failing the run (unresolved deps are not emitted to the facts file)"
+          --gradle-opts=: Additional options to pass on to ./gradlew, see `./gradlew --help`
+          --verbose: Print debug messages
+      - name: kotlin
+        description: "[beta] Generate a Socket facts file (or `pom.xml` with --pom) for a Kotlin project"
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          --bin=: "Location of the gradle binary to use, default: ./gradlew if present, else gradle on PATH"
+          --facts: Emit a Socket facts JSON file (`.socket.facts.json`) describing the resolved dependency graph. This is the default; pass `--pom` to generate `pom.xml` files instead
+          --pom: Generate `pom.xml` manifest file(s) instead of the default Socket facts file (`.socket.facts.json`)
+          --include-configs=: "When generating facts: comma-separated glob patterns matched against Gradle configuration names (case-sensitive; `*`, `?`, and `[...]` wildcards). Only configurations matching at least one pattern are resolved. e.g. `*CompileClasspath,*RuntimeClasspath`. Default: every resolvable configuration"
+          --exclude-configs=: "When generating facts: comma-separated glob patterns; Gradle configurations matching any pattern are skipped (applied after --include-configs)"
+          --exclude-paths=*: "List of glob patterns to exclude from the scan, including SCA/SBOM manifest discovery and (when --reach is enabled) full application reachability analysis. Patterns are anchored micromatch globs matched relative to the Socket scan root, which is the command working directory (`--cwd` if set), not the reachability target: `tests` matches only `<cwd>/tests`; use `**/tests` to match at any depth. Negation patterns (`!path`) are not supported. Accepts a comma-separated value or multiple flags."
+          --ignore-unresolved: "When generating facts: warn on unresolved dependencies instead of failing the run (unresolved deps are not emitted to the facts file)"
+          --gradle-opts=: Additional options to pass on to ./gradlew, see `./gradlew --help`
+          --verbose: Print debug messages
+      - name: maven
+        description: "[beta] Generate a Socket facts file from a Maven `pom.xml` project"
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          --bin=: "Location of the maven binary to use, default: ./mvnw if present, else mvn on PATH"
+          --include-configs=: "Comma-separated glob patterns matched against Maven dependency scopes (case-sensitive; `*`, `?`, and `[...]` wildcards). Only scopes matching at least one pattern are resolved. e.g. `compile,runtime`. Default: every scope"
+          --exclude-configs=: Comma-separated glob patterns; Maven scopes matching any pattern are skipped (applied after --include-configs)
+          --exclude-paths=*: "List of glob patterns to exclude from the scan, including SCA/SBOM manifest discovery and (when --reach is enabled) full application reachability analysis. Patterns are anchored micromatch globs matched relative to the Socket scan root, which is the command working directory (`--cwd` if set), not the reachability target: `tests` matches only `<cwd>/tests`; use `**/tests` to match at any depth. Negation patterns (`!path`) are not supported. Accepts a comma-separated value or multiple flags."
+          --ignore-unresolved: Warn on unresolved dependencies instead of failing the run (unresolved deps are not emitted to the facts file)
+          --maven-opts=: Additional options to pass on to maven, e.g. `-P <profile> -s <settings.xml>`
+          --verbose: Print debug messages
+      - name: scala
+        description: "[beta] Generate a Socket facts file (or `pom.xml` with --pom) from a Scala `build.sbt` project"
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          --bin=: Location of sbt binary to use
+          --facts: Emit a Socket facts JSON file (`.socket.facts.json`) describing the resolved dependency graph. This is the default; pass `--pom` to generate `pom.xml` files instead
+          --pom: Generate `pom.xml` manifest file(s) instead of the default Socket facts file (`.socket.facts.json`)
+          --include-configs=: "When generating facts: comma-separated glob patterns matched against sbt configuration names (case-sensitive; `*`, `?`, and `[...]` wildcards). Only configurations matching at least one pattern are resolved. e.g. `compile,test`. Default: compile,optional,provided,runtime,test"
+          --exclude-configs=: "When generating facts: comma-separated glob patterns; sbt configurations matching any pattern are skipped (applied after --include-configs)"
+          --exclude-paths=*: "List of glob patterns to exclude from the scan, including SCA/SBOM manifest discovery and (when --reach is enabled) full application reachability analysis. Patterns are anchored micromatch globs matched relative to the Socket scan root, which is the command working directory (`--cwd` if set), not the reachability target: `tests` matches only `<cwd>/tests`; use `**/tests` to match at any depth. Negation patterns (`!path`) are not supported. Accepts a comma-separated value or multiple flags."
+          --ignore-unresolved: "When generating facts: warn on unresolved dependencies instead of failing the run (unresolved deps are not emitted to the facts file)"
+          --out=: "Only with --pom: path of the output `pom.xml`, see also --stdout. Does not apply when generating Socket facts (always written to the project root as `.socket.facts.json`)"
+          --stdout: "Only with --pom: print the resulting `pom.xml` to stdout (supersedes --out). Does not apply when generating Socket facts"
+          --sbt-opts=: Additional options to pass on to sbt, as per `sbt --help`
+          --verbose: Print debug messages
+      - name: setup
+        description: Start interactive configurator to customize default flag values for `socket manifest` in this dir
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          --default-on-read-error: "If reading the socket.json fails, just use a default config? Warning: This might override the existing json file!"
+  - name: npm
+    description: Wraps npm with Socket security scanning
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+  - name: npx
+    description: Wraps npx with Socket security scanning
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+  - name: pnpm
+    description: Wraps pnpm with Socket security scanning
+    hidden: true
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+  - name: oops
+    description: Trigger an intentional error (for development)
+    hidden: true
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+      -j, --json: Output as JSON
+      -m, --markdown: Output as Markdown
+      --throw: Throw an explicit error even if --json or --markdown are set
+  - name: optimize
+    description: Optimize dependencies with @socketregistry overrides
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+      --pin: Pin overrides to latest version
+      --prod: Add overrides for production dependencies only
+  - name: organization
+    description: Manage Socket organization account details
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+    commands:
+      - name: dependencies
+        description: Search for any dependency that is being used in your organization
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          --limit=: Maximum number of dependencies returned
+          --offset=: Page number
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+      - name: list
+        description: List organizations associated with the Socket API token
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+      - name: quota
+        description: List organizations associated with the Socket API token
+        hidden: true
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+      - name: policy
+        description: Organization policy details
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+        commands:
+          - name: security
+            description: Retrieve the security policy of an organization
+            hidden: true
+            flags:
+              --banner&: Hide the Socket banner
+              --no-banner&: Disable --banner
+              --compact-header&: Use compact single-line header format (auto-enabled in CI)
+              -c, --config=&: Override the local config with this JSON
+              --dry-run&: Run without uploading
+              -h, --help&: Show help
+              --help-full&: Show full help including environment variables
+              --max-old-space-size=&: Set Node.js memory limit
+              --max-semi-space-size=&: Set Node.js heap size
+              --spinner&: Hide the console spinner
+              --no-spinner&: Disable --spinner
+              -j, --json: Output as JSON
+              -m, --markdown: Output as Markdown
+              --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+              --no-interactive: Disable --interactive
+              --org=: Force override the organization slug, overrides the default org from config
+          - name: license
+            description: Retrieve the license policy of an organization
+            flags:
+              --banner&: Hide the Socket banner
+              --no-banner&: Disable --banner
+              --compact-header&: Use compact single-line header format (auto-enabled in CI)
+              -c, --config=&: Override the local config with this JSON
+              --dry-run&: Run without uploading
+              -h, --help&: Show help
+              --help-full&: Show full help including environment variables
+              --max-old-space-size=&: Set Node.js memory limit
+              --max-semi-space-size=&: Set Node.js heap size
+              --spinner&: Hide the console spinner
+              --no-spinner&: Disable --spinner
+              -j, --json: Output as JSON
+              -m, --markdown: Output as Markdown
+              --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+              --no-interactive: Disable --interactive
+              --org=: Force override the organization slug, overrides the default org from config
+    aliases:
+      - org
+  - name: package
+    description: Look up published package details
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+    commands:
+      - name: score
+        description: Look up score for one package which reflects all of its transitive dependencies as well
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+      - name: shallow
+        description: Look up info regarding one or more packages but not their transitives
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+    aliases:
+      - pkg
+  - name: patch
+    description: Apply, manage, and rollback Socket security patches for vulnerable dependencies
+    parsing: disabled
+  - name: raw-npm
+    description: Run npm without the Socket wrapper
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+  - name: raw-npx
+    description: Run npx without the Socket wrapper
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+  - name: repository
+    description: Manage registered repositories
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+    commands:
+      - name: create
+        description: Create a repository in an organization
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --default-branch=: Repository default branch. Defaults to "main"
+          --homepage=: Repository url
+          --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+          --no-interactive: Disable --interactive
+          --org=: Force override the organization slug, overrides the default org from config
+          --repo-description=: Repository description
+          --visibility=: Repository visibility (Default Private)
+      - name: view
+        description: View repositories in an organization
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+          --no-interactive: Disable --interactive
+          --org=: Force override the organization slug, overrides the default org from config
+      - name: list
+        description: List repositories in an organization
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --all: By default view shows the last n repos. This flag allows you to fetch the entire list. Will ignore --page and --per-page.
+          --direction=: Direction option
+          --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+          --no-interactive: Disable --interactive
+          --org=: Force override the organization slug, overrides the default org from config
+          --per-page=: Number of results per page
+          -p, --page=: Page number
+          -s, --sort=: Sorting option
+      - name: del
+        description: Delete a repository in an organization
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+          --no-interactive: Disable --interactive
+          --org=: Force override the organization slug, overrides the default org from config
+      - name: update
+        description: Update a repository in an organization
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          -b, --default-branch=: Repository default branch
+          -h, --homepage=: Repository url
+          --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+          --no-interactive: Disable --interactive
+          --org=: Force override the organization slug, overrides the default org from config
+          -d, --repo-description=: Repository description
+          -v, --visibility=: Repository visibility (Default Private)
+  - name: scan
+    description: Manage Socket scans
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+    commands:
+      - name: create
+        description: Create a new Socket scan and report
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --auto-manifest: Run `socket manifest auto` before collecting manifest files. This is necessary for languages like Scala, Gradle, and Kotlin, See `socket manifest auto --help`.
+          -b, --branch=: Branch name
+          --commit-hash=: Commit hash
+          --commit-message=: Commit message
+          -c, --committers=: Committers
+          --cwd=: working directory, defaults to process.cwd()
+          --default-branch: Set the default branch of the repository to the branch of this full-scan. Should only need to be done once, for example for the "main" or "master" branch.
+          --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+          --no-interactive: Disable --interactive
+          --pull-request=: Pull request number
+          --org=: Force override the organization slug, overrides the default org from config
+          --reach: Run full application reachability analysis
+          --read-only: Similar to --dry-run except it can read from remote, stops before it would create an actual report
+          -r, --repo=: Repository name
+          --workspace=: The workspace in the Socket Organization that the repository is in to associate with the full scan.
+          --report: Wait for the scan creation to complete, then basically run `socket scan report` on it
+          --report-level=: Which policy level alerts should be reported (default 'error')
+          --set-as-alerts-page: When true and if this is the "default branch" then this Scan will be the one reflected on your alerts page. See help for details. Defaults to true.
+          --no-set-as-alerts-page: Disable --set-as-alerts-page
+          -t, --tmp: Set the visibility (true/false) of the scan in your dashboard.
+          --exclude-paths=*: "List of glob patterns to exclude from the scan, including SCA/SBOM manifest discovery and (when --reach is enabled) full application reachability analysis. Patterns are anchored micromatch globs matched relative to the Socket scan root, which is the command working directory (`--cwd` if set), not the reachability target: `tests` matches only `<cwd>/tests`; use `**/tests` to match at any depth. Negation patterns (`!path`) are not supported. Accepts a comma-separated value or multiple flags."
+          --reach-version=: "Override the version of @coana-tech/cli used for reachability analysis. Default: 15.9.1."
+          --reach-analysis-memory-limit=: The maximum memory for the reachability analysis as a whole number optionally followed by MB or GB (e.g. 512MB, 8GB). The default is 8GB.
+          --reach-analysis-timeout=: Set the timeout for the reachability analysis as a whole number optionally followed by s, m or h (e.g. 90s, 10m, 1h). Defaults to 10m. Split analysis runs may cause the total scan time to exceed this timeout significantly.
+          --reach-concurrency=: Set the maximum number of concurrent reachability analysis runs. It is recommended to choose a concurrency level that ensures each analysis run has at least the --reach-analysis-memory-limit amount of memory available.
+          --reach-continue-on-analysis-errors: Continue reachability analysis when errors occur (timeouts, OOM, parse errors, etc.), falling back to precomputed reachability results. By default, the CLI halts on analysis errors.
+          --reach-continue-on-install-errors: Continue reachability analysis when package installation fails, falling back to precomputed reachability results. By default, the CLI halts on installation errors.
+          --reach-continue-on-missing-lock-files: Continue reachability analysis when a Gradle or SBT project is missing its lock file (or version catalog / pre-generated SBOM). By default, the CLI halts.
+          --reach-continue-on-no-source-files: Continue reachability analysis when a workspace contains no source files for its ecosystem. By default, the CLI halts.
+          --reach-disable-external-tool-checks: Disable external tool checks during reachability analysis.
+          --reach-debug: Enable debug mode for reachability analysis. Provides verbose logging from the reachability CLI.
+          --reach-detailed-analysis-log-file: A log file with detailed analysis logs is written to root of each analyzed workspace.
+          --reach-disable-analytics: Disable reachability analytics sharing with Socket. Also disables caching-based optimizations.
+          --reach-disable-analysis-splitting&: "Deprecated: Analysis splitting is now disabled by default. This flag is a no-op."
+          --reach-enable-analysis-splitting: Allow the reachability analysis to partition CVEs into buckets that are processed in separate analysis runs. May improve accuracy, but not recommended by default.
+          --reach-ecosystems=*: "List of ecosystems to conduct reachability analysis on, as either a comma separated value or as multiple flags. Supported: cargo, composer, gem, golang, maven, npm, nuget, pypi. Defaults to all supported ecosystems."
+          --reach-exclude-paths=*&: "Deprecated: use --exclude-paths instead. List of paths to exclude from reachability analysis, as either a comma separated value or as multiple flags."
+          --reach-lazy-mode&: Enable lazy mode for reachability analysis.
+          --reach-retain-facts-file: "Keep the `.socket.facts.json` reachability report that the analysis writes to the scan directory instead of deleting it after a successful scan. IMPORTANT: you must delete this file before running a fresh full application reachability scan. A stale `.socket.facts.json` left in place is picked up as a pre-generated input and silently overrides fresh analysis, so the new scan results will not be reliable."
+          --reach-skip-cache: Skip caching-based optimizations. By default, the reachability analysis will use cached configurations from previous runs to speed up the analysis.
+          --reach-use-only-pregenerated-sboms: When using this option, the scan is created based only on pre-generated CDX and SPDX files in your project.
+      - name: del
+        description: Delete a scan
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+          --no-interactive: Disable --interactive
+          --org=: Force override the organization slug, overrides the default org from config
+      - name: diff
+        description: See what changed between two Scans
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --depth=: Max depth of JSON to display before truncating, use zero for no limit (without --json/--file)
+          -f, --file=: Path to a local file where the output should be saved. Use `-` to force stdout.
+          --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+          --no-interactive: Disable --interactive
+          --org=: Force override the organization slug, overrides the default org from config
+      - name: github
+        description: Create a scan for given GitHub repo
+        hidden: true
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --all: Apply for all known repositories reported by the Socket API. Supersedes `repos`.
+          --github-token=: |-
+            Required GitHub token for authentication.
+            May set environment variable GITHUB_TOKEN or SOCKET_CLI_GITHUB_TOKEN instead.
+          --github-api-url=: "Base URL of the GitHub API (default: https://api.github.com)"
+          --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+          --no-interactive: Disable --interactive
+          --org=: Force override the organization slug, overrides the default org from config
+          --org-github=: Alternate GitHub Org if the name is different than the Socket Org
+          --repos=: List of repos to target in a comma-separated format (e.g., repo1,repo2). If not specified, the script will pull the list from Socket and ask you to pick one. Use --all to use them all.
+      - name: list
+        description: List the scans for an organization
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --branch=: Filter to show only scans with this branch name
+          -d, --direction=: Direction option (`desc` or `asc`) - Default is `desc`
+          -f, --from-time=: From time - as a unix timestamp
+          --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+          --no-interactive: Disable --interactive
+          -p, --page=: Page number - Default is 1
+          --per-page=: Results per page - Default is 30
+          --org=: Force override the organization slug, overrides the default org from config
+          -s, --sort=: Sorting option (`name` or `created_at`) - default is `created_at`
+          -u, --until-time=: Until time - as a unix timestamp
+      - name: metadata
+        description: Get a scan's metadata
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+          --no-interactive: Disable --interactive
+          --org=: Force override the organization slug, overrides the default org from config
+      - name: reach
+        description: Compute full application reachability
+        hidden: true
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --cwd=: working directory, defaults to process.cwd()
+          --org=: Force override the organization slug, overrides the default org from config
+          -o, --output=: Path to write the reachability report to (must end with .json). Defaults to .socket.facts.json in the current working directory.
+          --exclude-paths=*: "List of glob patterns to exclude from the scan, including SCA/SBOM manifest discovery and (when --reach is enabled) full application reachability analysis. Patterns are anchored micromatch globs matched relative to the Socket scan root, which is the command working directory (`--cwd` if set), not the reachability target: `tests` matches only `<cwd>/tests`; use `**/tests` to match at any depth. Negation patterns (`!path`) are not supported. Accepts a comma-separated value or multiple flags."
+          --reach-version=: "Override the version of @coana-tech/cli used for reachability analysis. Default: 15.9.1."
+          --reach-analysis-memory-limit=: The maximum memory for the reachability analysis as a whole number optionally followed by MB or GB (e.g. 512MB, 8GB). The default is 8GB.
+          --reach-analysis-timeout=: Set the timeout for the reachability analysis as a whole number optionally followed by s, m or h (e.g. 90s, 10m, 1h). Defaults to 10m. Split analysis runs may cause the total scan time to exceed this timeout significantly.
+          --reach-concurrency=: Set the maximum number of concurrent reachability analysis runs. It is recommended to choose a concurrency level that ensures each analysis run has at least the --reach-analysis-memory-limit amount of memory available.
+          --reach-continue-on-analysis-errors: Continue reachability analysis when errors occur (timeouts, OOM, parse errors, etc.), falling back to precomputed reachability results. By default, the CLI halts on analysis errors.
+          --reach-continue-on-install-errors: Continue reachability analysis when package installation fails, falling back to precomputed reachability results. By default, the CLI halts on installation errors.
+          --reach-continue-on-missing-lock-files: Continue reachability analysis when a Gradle or SBT project is missing its lock file (or version catalog / pre-generated SBOM). By default, the CLI halts.
+          --reach-continue-on-no-source-files: Continue reachability analysis when a workspace contains no source files for its ecosystem. By default, the CLI halts.
+          --reach-disable-external-tool-checks: Disable external tool checks during reachability analysis.
+          --reach-debug: Enable debug mode for reachability analysis. Provides verbose logging from the reachability CLI.
+          --reach-detailed-analysis-log-file: A log file with detailed analysis logs is written to root of each analyzed workspace.
+          --reach-disable-analytics: Disable reachability analytics sharing with Socket. Also disables caching-based optimizations.
+          --reach-disable-analysis-splitting&: "Deprecated: Analysis splitting is now disabled by default. This flag is a no-op."
+          --reach-enable-analysis-splitting: Allow the reachability analysis to partition CVEs into buckets that are processed in separate analysis runs. May improve accuracy, but not recommended by default.
+          --reach-ecosystems=*: "List of ecosystems to conduct reachability analysis on, as either a comma separated value or as multiple flags. Supported: cargo, composer, gem, golang, maven, npm, nuget, pypi. Defaults to all supported ecosystems."
+          --reach-exclude-paths=*&: "Deprecated: use --exclude-paths instead. List of paths to exclude from reachability analysis, as either a comma separated value or as multiple flags."
+          --reach-lazy-mode&: Enable lazy mode for reachability analysis.
+          --reach-retain-facts-file: "Keep the `.socket.facts.json` reachability report that the analysis writes to the scan directory instead of deleting it after a successful scan. IMPORTANT: you must delete this file before running a fresh full application reachability scan. A stale `.socket.facts.json` left in place is picked up as a pre-generated input and silently overrides fresh analysis, so the new scan results will not be reliable."
+          --reach-skip-cache: Skip caching-based optimizations. By default, the reachability analysis will use cached configurations from previous runs to speed up the analysis.
+          --reach-use-only-pregenerated-sboms: When using this option, the scan is created based only on pre-generated CDX and SPDX files in your project.
+      - name: report
+        description: Check whether a scan result passes the organizational policies (security, license)
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --fold=: Fold reported alerts to some degree (default 'none')
+          --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+          --no-interactive: Disable --interactive
+          --org=: Force override the organization slug, overrides the default org from config
+          --report-level=: Which policy level alerts should be reported (default 'warn')
+          --short: Report only the healthy status
+          --license: "Also report the license policy status. Default: false"
+      - name: setup
+        description: Start interactive configurator to customize default flag values for `socket scan` in this dir
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          --default-on-read-error: "If reading the socket.json fails, just use a default config? Warning: This might override the existing json file!"
+      - name: view
+        description: View the raw results of a scan
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+          -j, --json: Output as JSON
+          -m, --markdown: Output as Markdown
+          --stream: Only valid with --json. Streams the response as "ndjson" (chunks of valid json blobs).
+          --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+          --no-interactive: Disable --interactive
+          --org=: Force override the organization slug, overrides the default org from config
+  - name: security
+    description: Retrieve the security policy of an organization
+    hidden: true
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+      -j, --json: Output as JSON
+      -m, --markdown: Output as Markdown
+      --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+      --no-interactive: Disable --interactive
+      --org=: Force override the organization slug, overrides the default org from config
+  - name: threat-feed
+    description: "[Beta] View the threat-feed"
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+      -j, --json: Output as JSON
+      -m, --markdown: Output as Markdown
+      --direction=: Order asc or desc by the createdAt attribute
+      --eco=: Only show threats for a particular ecosystem
+      --filter=: Filter what type of threats to return
+      --interactive: Allow for interactive elements, asking for input. Use --no-interactive to prevent any input questions, defaulting them to cancel/no.
+      --no-interactive: Disable --interactive
+      --org=: Force override the organization slug, overrides the default org from config
+      --page=: Page token
+      --per-page=: Number of items per page
+      --pkg=: Filter by this package name
+      --version=: Filter by this package version
+    aliases:
+      - feed
+  - name: uninstall
+    description: Uninstall Socket CLI tab completion
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+    commands:
+      - name: completion
+        description: Uninstall bash completion for Socket CLI
+        flags:
+          --banner&: Hide the Socket banner
+          --no-banner&: Disable --banner
+          --compact-header&: Use compact single-line header format (auto-enabled in CI)
+          -c, --config=&: Override the local config with this JSON
+          --dry-run&: Run without uploading
+          -h, --help&: Show help
+          --help-full&: Show full help including environment variables
+          --max-old-space-size=&: Set Node.js memory limit
+          --max-semi-space-size=&: Set Node.js heap size
+          --spinner&: Hide the console spinner
+          --no-spinner&: Disable --spinner
+  - name: wrapper
+    description: Enable or disable the Socket npm/npx wrapper
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
+  - name: yarn
+    description: Wraps yarn with Socket security scanning
+    hidden: true
+    flags:
+      --banner&: Hide the Socket banner
+      --no-banner&: Disable --banner
+      --compact-header&: Use compact single-line header format (auto-enabled in CI)
+      -c, --config=&: Override the local config with this JSON
+      --dry-run&: Run without uploading
+      -h, --help&: Show help
+      --help-full&: Show full help including environment variables
+      --max-old-space-size=&: Set Node.js memory limit
+      --max-semi-space-size=&: Set Node.js heap size
+      --spinner&: Hide the console spinner
+      --no-spinner&: Disable --spinner
