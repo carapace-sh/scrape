@@ -21,7 +21,7 @@
     "dlv": "https://github.com/go-delve/delve#v1.27.2",
     "docker": "https://github.com/docker/cli#v29.10.2",
     "docker-compose": "https://github.com/docker/compose#v5.8.1",
-    "drift": "https://github.com/aymanbagabas/drift#v0.0.15",
+    "drift": "https://github.com/aymanbagabas/drift#v0.0.16",
     "eopkg": "https://github.com/getsolus/eopkg#v6.0.1",
     "eza": "https://github.com/eza-community/eza#v0.23.5",
     "faas-cli": "https://github.com/openfaas/faas-cli#0.18.18",
