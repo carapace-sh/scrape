@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: bobbin
+description: Read-only AppView for Tangled records
+flags:
+  -c, --config=: Path to a TOML config file. Environment variables override file values for any `BOBBIN_*` setting; `/etc/bobbin/config.toml` is consulted as a final fallback so distro packaging can drop a default in place
+  -h, --help: Print help
+completion:
+  flag:
+    config:
+    - $files
+commands:
+- name: config-template
+  description: Print a fully-commented TOML template to stdout. Use this to seed `config.toml` for a fresh deploy
+  flags:
+    -h, --help: Print help
+- name: validate
+  description: Load and validate the configuration without starting the server
+  flags:
+    -h, --help: Print help
+- name: help
+  description: Print this message or the help of the given subcommand(s)
+  commands:
+  - name: config-template
+    description: Print a fully-commented TOML template to stdout. Use this to seed `config.toml` for a fresh deploy
+  - name: validate
+    description: Load and validate the configuration without starting the server
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
