@@ -1,0 +1,293 @@
+name: spindle
+description: spindle continuous integration runner
+flags:
+  -h, --help: show help
+commands:
+- name: run
+  description: run the spindle server
+  flags:
+    -h, --help: show help
+  commands:
+  - name: help
+    aliases:
+    - h
+    description: Shows a list of commands or help for one command
+- name: mill
+  description: mill host administration
+  flags:
+    -h, --help: show help
+  commands:
+  - name: executor
+    description: manage executors allowed to join this mill
+    flags:
+      -h, --help: show help
+    commands:
+    - name: token
+      description: manage executor credentials
+      flags:
+        -h, --help: show help
+      commands:
+      - name: generate
+        description: generate and store an executor token
+        flags:
+          --db=:
+            description: path to the spindle sqlite db
+            default: spindle.db
+          --ttl=:
+            description: token lifetime (e.g. 720h); omit for no expiry
+            default: 0s
+          -h, --help: show help
+        commands:
+        - name: help
+          aliases:
+          - h
+          description: Shows a list of commands or help for one command
+      - name: help
+        aliases:
+        - h
+        description: Shows a list of commands or help for one command
+    - name: add
+      description: register an executor with an existing token
+      flags:
+        --db=:
+          description: path to the spindle sqlite db
+          default: spindle.db
+        --label=: authorized labels for this executor
+        --token-file=: file containing a token created by executor token generate
+        -h, --help: show help
+      commands:
+      - name: help
+        aliases:
+        - h
+        description: Shows a list of commands or help for one command
+    - name: list
+      description: list registered executors
+      flags:
+        --db=:
+          description: path to the spindle sqlite db
+          default: spindle.db
+        -h, --help: show help
+      commands:
+      - name: help
+        aliases:
+        - h
+        description: Shows a list of commands or help for one command
+    - name: reset-cursor
+      description: reset the mill's acked stream position for an executor after mill
+        state loss; takes effect on the executor's next reconnect
+      flags:
+        --db=:
+          description: path to the spindle sqlite db
+          default: spindle.db
+        --to=:
+          description: skip forward to this acked seqno instead of forgetting everything;
+            events at or below it are treated as applied (accepts their loss)
+          default: "0"
+        -h, --help: show help
+      commands:
+      - name: help
+        aliases:
+        - h
+        description: Shows a list of commands or help for one command
+    - name: revoke
+      description: revoke an executor's token
+      flags:
+        --db=:
+          description: path to the spindle sqlite db
+          default: spindle.db
+        -h, --help: show help
+      commands:
+      - name: help
+        aliases:
+        - h
+        description: Shows a list of commands or help for one command
+    - name: help
+      aliases:
+      - h
+      description: Shows a list of commands or help for one command
+  - name: help
+    aliases:
+    - h
+    description: Shows a list of commands or help for one command
+- name: executor
+  description: executor host administration
+  flags:
+    -h, --help: show help
+  commands:
+  - name: reset-stream
+    description: wipe the outbox and start a fresh stream epoch, for when the mill
+      has lost this executor's acked position; restart the executor service afterwards
+    flags:
+      --db=:
+        description: path to the spindle sqlite db
+        default: spindle.db
+      -h, --help: show help
+    commands:
+    - name: help
+      aliases:
+      - h
+      description: Shows a list of commands or help for one command
+  - name: help
+    aliases:
+    - h
+    description: Shows a list of commands or help for one command
+- name: quota
+  description: manage resource quotas for repos and users
+  flags:
+    -h, --help: show help
+  commands:
+  - name: usage
+    description: show usage against limits for every repo and user
+    flags:
+      --db=:
+        description: path to the spindle sqlite db
+        default: spindle.db
+      -h, --help: show help
+    commands:
+    - name: help
+      aliases:
+      - h
+      description: Shows a list of commands or help for one command
+  - name: list
+    description: list all custom limits
+    flags:
+      --db=:
+        description: path to the spindle sqlite db
+        default: spindle.db
+      -h, --help: show help
+    commands:
+    - name: help
+      aliases:
+      - h
+      description: Shows a list of commands or help for one command
+  - name: set
+    description: give a repo or user a custom limit
+    flags:
+      --db=:
+        description: path to the spindle sqlite db
+        default: spindle.db
+      --limit=:
+        description: new limit (MiB for cache_storage_bytes and every *_mib resource)
+        default: "0"
+      --resource=: resource to limit (e.g. workflows, cache_storage_bytes)
+      --unlimited: remove the limit entirely
+      -h, --help: show help
+    commands:
+    - name: help
+      aliases:
+      - h
+      description: Shows a list of commands or help for one command
+  - name: unset
+    description: remove a custom limit and go back to the defaults
+    flags:
+      --db=:
+        description: path to the spindle sqlite db
+        default: spindle.db
+      --resource=: resource to limit (e.g. workflows, cache_storage_bytes)
+      -h, --help: show help
+    commands:
+    - name: help
+      aliases:
+      - h
+      description: Shows a list of commands or help for one command
+  - name: help
+    aliases:
+    - h
+    description: Shows a list of commands or help for one command
+- name: ban
+  description: ban a repo or user and wipe their existing data on next startup
+  flags:
+    --db=:
+      description: path to the spindle sqlite db
+      default: spindle.db
+    -h, --help: show help
+  commands:
+  - name: help
+    aliases:
+    - h
+    description: Shows a list of commands or help for one command
+- name: unban
+  description: unban a repo or user
+  flags:
+    --db=:
+      description: path to the spindle sqlite db
+      default: spindle.db
+    -h, --help: show help
+  commands:
+  - name: help
+    aliases:
+    - h
+    description: Shows a list of commands or help for one command
+- name: bans
+  description: list all bans
+  flags:
+    --db=:
+      description: path to the spindle sqlite db
+      default: spindle.db
+    -h, --help: show help
+  commands:
+  - name: help
+    aliases:
+    - h
+    description: Shows a list of commands or help for one command
+- name: allowlist
+  description: manage who this spindle runs ci for while admission is closed
+  flags:
+    -h, --help: show help
+  commands:
+  - name: add
+    description: let a user run ci on this spindle
+    flags:
+      --db=:
+        description: path to the spindle sqlite db
+        default: spindle.db
+      -h, --help: show help
+    commands:
+    - name: help
+      aliases:
+      - h
+      description: Shows a list of commands or help for one command
+  - name: remove
+    description: take a user off the allow-list
+    flags:
+      --db=:
+        description: path to the spindle sqlite db
+        default: spindle.db
+      -h, --help: show help
+    commands:
+    - name: help
+      aliases:
+      - h
+      description: Shows a list of commands or help for one command
+  - name: list
+    description: list the allow-list
+    flags:
+      --db=:
+        description: path to the spindle sqlite db
+        default: spindle.db
+      -h, --help: show help
+    commands:
+    - name: help
+      aliases:
+      - h
+      description: Shows a list of commands or help for one command
+  - name: help
+    aliases:
+    - h
+    description: Shows a list of commands or help for one command
+- name: invite
+  description: mint a single use invite code that puts whoever redeems it on the allow-list
+  flags:
+    --db=:
+      description: path to the spindle sqlite db
+      default: spindle.db
+    -h, --help: show help
+  commands:
+  - name: help
+    aliases:
+    - h
+    description: Shows a list of commands or help for one command
+- name: help
+  aliases:
+  - h
+  description: Shows a list of commands or help for one command
