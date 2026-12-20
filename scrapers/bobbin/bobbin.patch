@@ -1,0 +1,36 @@
+diff --git a/bobbin/crates/bobbin/Cargo.toml b/bobbin/crates/bobbin/Cargo.toml
+index 312bf8ba2..27f2a97d8 100644
+--- a/bobbin/crates/bobbin/Cargo.toml
++++ b/bobbin/crates/bobbin/Cargo.toml
+@@ -43,6 +43,8 @@ opentelemetry-appender-tracing = { workspace = true }
+ base64 = { workspace = true }
+ anyhow = { workspace = true }
+ clap = { workspace = true }
++clap_complete = "4"
++carapace_spec_clap = "1"
+ confique = { workspace = true }
+ thiserror = { workspace = true }
+ toml = { workspace = true }
+diff --git a/bobbin/crates/bobbin/src/main.rs b/bobbin/crates/bobbin/src/main.rs
+index b53903b46..fb3e92335 100644
+--- a/bobbin/crates/bobbin/src/main.rs
++++ b/bobbin/crates/bobbin/src/main.rs
+@@ -84,6 +84,18 @@ enum Command {
+ 
+ #[tokio::main]
+ async fn main() -> ExitCode {
++    {
++        use clap::CommandFactory as _;
++        use clap_complete::generate as clap_generate;
++        let mut command = Cli::command();
++        clap_generate(
++            carapace_spec_clap::Spec,
++            &mut command,
++            "bobbin",
++            &mut std::io::stdout(),
++        );
++        return ExitCode::SUCCESS;
++    }
+     let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
+ 
+     let cli = Cli::parse();

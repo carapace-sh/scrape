@@ -56,7 +56,9 @@ jobs:
   jj-server-cli: {uses: ./.github/workflows/scrape-template.yml, with: {command: jj-server-cli}}
   jj-server-daemon: {uses: ./.github/workflows/scrape-template.yml, with: {command: jj-server-daemon}}
   just: {uses: ./.github/workflows/scrape-template.yml, with: {command: just}}
+  bobbin: {uses: ./.github/workflows/scrape-template.yml, with: {command: bobbin}}
   kcl: {uses: ./.github/workflows/scrape-template.yml, with: {command: kcl}}
+  knot: {uses: ./.github/workflows/scrape-template.yml, with: {command: knot}}
   k3d: {uses: ./.github/workflows/scrape-template.yml, with: {command: k3d}}
   kak-lsp: {uses: ./.github/workflows/scrape-template.yml, with: {command: kak-lsp}}
   kind: {uses: ./.github/workflows/scrape-template.yml, with: {command: kind}}
@@ -84,6 +86,7 @@ jobs:
   sd: {uses: ./.github/workflows/scrape-template.yml, with: {command: sd}}
   skaffold: {uses: ./.github/workflows/scrape-template.yml, with: {command: skaffold}}
   socket: {uses: ./.github/workflows/scrape-template.yml, with: {command: socket}}
+  spindle: {uses: ./.github/workflows/scrape-template.yml, with: {command: spindle}}
   starship: {uses: ./.github/workflows/scrape-template.yml, with: {command: starship}}
   syft: {uses: ./.github/workflows/scrape-template.yml, with: {command: syft}}
   tangled: {uses: ./.github/workflows/scrape-template.yml, with: {command: tangled}}

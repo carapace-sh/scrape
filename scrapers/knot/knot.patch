@@ -1,0 +1,36 @@
+diff --git a/knot2/crates/knot-server/Cargo.toml b/knot2/crates/knot-server/Cargo.toml
+index dbe1d2c2d..8f9de674d 100644
+--- a/knot2/crates/knot-server/Cargo.toml
++++ b/knot2/crates/knot-server/Cargo.toml
+@@ -30,6 +30,8 @@ knot-postreceive = { workspace = true }
+ knot-messages = { workspace = true }
+ axum = { workspace = true }
+ clap = { workspace = true }
++clap_complete = "4"
++carapace_spec_clap = "1"
+ reqwest = { workspace = true }
+ serde_json = { workspace = true }
+ tower-http = { workspace = true, features = ["fs", "cors"] }
+diff --git a/knot2/crates/knot-server/src/main.rs b/knot2/crates/knot-server/src/main.rs
+index eae73fc7c..ca38a22d1 100644
+--- a/knot2/crates/knot-server/src/main.rs
++++ b/knot2/crates/knot-server/src/main.rs
+@@ -162,6 +162,18 @@ enum ConfiguredCommand {
+ 
+ #[tokio::main]
+ async fn main() -> anyhow::Result<()> {
++    {
++        use clap::CommandFactory as _;
++        use clap_complete::generate as clap_generate;
++        let mut command = Cli::command();
++        clap_generate(
++            carapace_spec_clap::Spec,
++            &mut command,
++            "knot",
++            &mut std::io::stdout(),
++        );
++        return Ok(());
++    }
+     #[cfg(target_os = "linux")]
+     rustix::process::set_dumpable_behavior(rustix::process::DumpableBehavior::NotDumpable)
+         .context("disable core dumps and ptrace attachment")?;
