@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: knot
+description: ''
+flags:
+  -h, --help: Print help
+persistentflags:
+  -c, --config=: Path to a TOML config file. Environment variables override file values for any `KNOT_*` setting; `/etc/knot/config.toml` is consulted as a final fallback so distro packaging can drop a default in place
+completion:
+  flag:
+    config:
+    - $files
+commands:
+- name: config-template
+  description: Print a fully-commented TOML template to stdout. Use this to seed `config.toml` for a fresh deploy
+  flags:
+    -h, --help: Print help
+  completion:
+    flag:
+      config:
+      - $files
+- name: validate
+  description: Load and validate the configuration without starting the server
+  flags:
+    --config-only: Skip runtime environment checks (paths, permissions) and only validate the configuration itself
+    -h, --help: Print help
+  completion:
+    flag:
+      config:
+      - $files
+- name: admin
+  description: Administer a running knot
+  flags:
+    -h, --help: Print help
+  completion:
+    flag:
+      config:
+      - $files
+  commands:
+  - name: create-invite-code
+    description: Mint an invite code
+    flags:
+      -h, --help: Print help
+    completion:
+      flag:
+        config:
+        - $files
+  - name: member
+    description: Manage knot members
+    flags:
+      -h, --help: Print help
+    completion:
+      flag:
+        config:
+        - $files
+    commands:
+    - name: add
+      description: Add an account as a member
+      flags:
+        -h, --help: Print help
+      completion:
+        flag:
+          config:
+          - $files
+    - name: remove
+      description: Remove a member
+      flags:
+        -h, --help: Print help
+      completion:
+        flag:
+          config:
+          - $files
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+      commands:
+      - name: add
+        description: Add an account as a member
+      - name: remove
+        description: Remove a member
+      - name: help
+        description: Print this message or the help of the given subcommand(s)
+  - name: user
+    description: Manage anonymous users on the knot
+    flags:
+      -h, --help: Print help
+    completion:
+      flag:
+        config:
+        - $files
+    commands:
+    - name: ban
+      description: Ban an account
+      flags:
+        -h, --help: Print help
+      completion:
+        flag:
+          config:
+          - $files
+    - name: unban
+      description: Unban an account
+      flags:
+        -h, --help: Print help
+      completion:
+        flag:
+          config:
+          - $files
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+      commands:
+      - name: ban
+        description: Ban an account
+      - name: unban
+        description: Unban an account
+      - name: help
+        description: Print this message or the help of the given subcommand(s)
+  - name: repair-handover
+    description: Convert and drop the seeds a settled handover left behind. Without a repo, every repo is swept in the background and the knot logs each outcome
+    flags:
+      -h, --help: Print help
+    completion:
+      flag:
+        config:
+        - $files
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
+    commands:
+    - name: create-invite-code
+      description: Mint an invite code
+    - name: member
+      description: Manage knot members
+      commands:
+      - name: add
+        description: Add an account as a member
+      - name: remove
+        description: Remove a member
+    - name: user
+      description: Manage anonymous users on the knot
+      commands:
+      - name: ban
+        description: Ban an account
+      - name: unban
+        description: Unban an account
+    - name: repair-handover
+      description: Convert and drop the seeds a settled handover left behind. Without a repo, every repo is swept in the background and the knot logs each outcome
+    - name: help
+      description: Print this message or the help of the given subcommand(s)
+- name: doctor
+  description: Diagnose the knot
+  flags:
+    -h, --help: Print help
+  completion:
+    flag:
+      config:
+      - $files
+- name: help
+  description: Print this message or the help of the given subcommand(s)
+  commands:
+  - name: config-template
+    description: Print a fully-commented TOML template to stdout. Use this to seed `config.toml` for a fresh deploy
+  - name: validate
+    description: Load and validate the configuration without starting the server
+  - name: admin
+    description: Administer a running knot
+    commands:
+    - name: create-invite-code
+      description: Mint an invite code
+    - name: member
+      description: Manage knot members
+      commands:
+      - name: add
+        description: Add an account as a member
+      - name: remove
+        description: Remove a member
+    - name: user
+      description: Manage anonymous users on the knot
+      commands:
+      - name: ban
+        description: Ban an account
+      - name: unban
+        description: Unban an account
+    - name: repair-handover
+      description: Convert and drop the seeds a settled handover left behind. Without a repo, every repo is swept in the background and the knot logs each outcome
+  - name: doctor
+    description: Diagnose the knot
+  - name: help
+    description: Print this message or the help of the given subcommand(s)
