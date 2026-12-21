@@ -83,7 +83,7 @@
     "socket": "https://github.com/SocketDev/socket-cli#v2.1.0",
     "spindle": "https://tangled.org/tangled.org/core#v1.20.2",
     "starship": "https://github.com/starship/starship#v1.28.0",
-    "syft": "https://github.com/anchore/syft#v1.57.2",
+    "syft": "https://github.com/anchore/syft#v1.58.0",
     "tangled": "https://tangled.org/tangled.org/core#cli-v0.1.0",
     "taplo": "https://github.com/tamasfe/taplo#0.10.0",
     "task": "https://github.com/go-task/task#v3.55.0",
