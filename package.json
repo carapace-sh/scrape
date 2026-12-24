@@ -50,7 +50,7 @@
     "jj-server": "https://github.com/jj-vcs/jj-server#c276470e0e58b78f1a94e551e7652c72bb7330c1",
     "jj-server-cli": "https://github.com/jj-vcs/jj-server#c276470e0e58b78f1a94e551e7652c72bb7330c1",
     "jj-server-daemon": "https://github.com/jj-vcs/jj-server#c276470e0e58b78f1a94e551e7652c72bb7330c1",
-    "just": "https://github.com/casey/just#1.59.0",
+    "just": "https://github.com/casey/just#1.60.0",
     "bobbin": "https://tangled.org/tangled.org/core#v1.20.2",
     "kcl": "https://github.com/kcl-lang/cli#v0.13.3",
     "knot": "https://tangled.org/tangled.org/core#v1.20.2",
