@@ -8,7 +8,7 @@
     "black": "https://github.com/psf/black#26.12.0",
     "buildctl": "https://github.com/moby/buildkit#v0.35.2",
     "but": "https://github.com/gitbutlerapp/gitbutler#release/0.23.7",
-    "cargo": "https://github.com/rust-lang/cargo#0.101.0",
+    "cargo": "https://github.com/rust-lang/cargo#0.102.0",
     "charm": "https://github.com/charmbracelet/charm#v0.12.6",
     "chezmoi": "https://github.com/twpayne/chezmoi#v2.75.0",
     "circleci": "https://github.com/CircleCI-Public/circleci-cli#v1.23.0",
